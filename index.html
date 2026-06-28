@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ParkSide Hustlers — FlashBack RP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #08080D;
+    --dark: #0F0F1A;
+    --dark2: #151525;
+    --orange: #E8500A;
+    --gold: #C8A96E;
+    --white: #F0EDE8;
+    --grey: #8A8A9A;
+    --grey-light: #B0B0C0;
+    --card-bg: #12121E;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; overflow-x: hidden; }
+
+  /* LOADER */
+  #loader { position: fixed; inset: 0; background: #08080D; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+  .loader-court { width: 200px; height: 120px; border: 2px solid rgba(232,80,10,0.4); border-radius: 8px; position: relative; overflow: visible; }
+  .loader-court::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(232,80,10,0.3); transform: translateX(-50%); }
+  .loader-court::after { content: ''; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; border: 1px solid rgba(232,80,10,0.3); border-radius: 50%; transform: translate(-50%, -50%); }
+  .loader-hoop { position: absolute; right: -20px; top: 20px; width: 28px; height: 14px; border: 3px solid var(--orange); border-radius: 50% 50% 0 0; border-bottom: none; }
+  .loader-hoop-left { position: absolute; left: -20px; top: 20px; width: 28px; height: 14px; border: 3px solid var(--orange); border-radius: 50% 50% 0 0; border-bottom: none; }
+  .ball { width: 26px; height: 26px; background: radial-gradient(circle at 35% 35%, #F05A10, #C04008 60%, #8B2C00); border-radius: 50%; position: absolute; box-shadow: 0 0 20px rgba(232,80,10,0.6); animation: bounce-loader 1.2s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; left: 50%; transform: translateX(-50%); }
+  .ball::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,0.4); border-top: none; border-left: none; }
+  @keyframes bounce-loader { 0% { top: -40px; } 40% { top: 90px; } 50% { top: 90px; height: 18px; width: 32px; border-radius: 50%; transform: translateX(-50%) scaleX(1.3) scaleY(0.7); } 60% { top: 40px; height: 26px; width: 26px; } 80% { top: -20px; } 100% { top: -40px; } }
+  .loader-text { font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: 8px; color: var(--white); text-align: center; line-height: 1; }
+  .loader-sub { font-size: 11px; letter-spacing: 4px; color: var(--orange); text-transform: uppercase; text-align: center; }
+  .loader-bar-wrap { width: 200px; height: 2px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+  .loader-bar { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); border-radius: 2px; animation: fill-bar 2.2s ease-in-out forwards; }
+  @keyframes fill-bar { 0% { width: 0; } 100% { width: 100%; } }
+  .loader-lines { display: flex; gap: 6px; }
+  .loader-line { width: 4px; height: 4px; border-radius: 50%; background: var(--orange); animation: blink 1s ease-in-out infinite; }
+  .loader-line:nth-child(2) { animation-delay: 0.2s; }
+  .loader-line:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+  /* NAVBAR */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 40px; height: 64px; display: flex; align-items: center; justify-content: space-between; transition: all 0.4s ease; border-bottom: 1px solid transparent; }
+  nav.scrolled { background: rgba(8,8,13,0.95); backdrop-filter: blur(20px); border-bottom-color: rgba(232,80,10,0.15); box-shadow: 0 8px 40px rgba(0,0,0,0.5); }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 12px; }
+  .nav-logo-dot { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; box-shadow: 0 0 10px var(--orange); flex-shrink: 0; }
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav-links a { display: block; padding: 6px 12px; font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey-light); text-decoration: none; border-radius: 4px; transition: all 0.2s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: 2px; left: 12px; right: 12px; height: 1px; background: var(--orange); transform: scaleX(0); transition: transform 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-mobile-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .nav-mobile-toggle span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; padding: 100px 40px 60px; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(232,80,10,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 30% at 20% 20%, rgba(200,169,110,0.04) 0%, transparent 60%); }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(232,80,10,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(232,80,10,0.04) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%); }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 28px; font-weight: 500; }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 32px; height: 1px; background: var(--orange); opacity: 0.6; }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 12vw, 130px); line-height: 0.9; letter-spacing: 4px; margin-bottom: 8px; color: var(--white); }
+  .hero-title-accent { color: var(--orange); display: block; }
+  .hero-subtitle { font-family: 'Bebas Neue', sans-serif; font-size: clamp(16px, 3vw, 26px); letter-spacing: 8px; color: var(--gold); margin-bottom: 24px; opacity: 0.9; }
+  .hero-desc { max-width: 560px; margin: 0 auto 48px; color: var(--grey-light); font-size: 15px; line-height: 1.8; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 52px; }
+  .tag { padding: 5px 14px; border: 1px solid rgba(232,80,10,0.35); border-radius: 20px; font-size: 11px; letter-spacing: 1px; color: var(--grey-light); text-transform: uppercase; transition: all 0.2s; }
+  .tag:hover { border-color: var(--orange); color: var(--orange); background: rgba(232,80,10,0.06); }
+  .hero-scroll { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--grey); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; animation: float 2s ease-in-out infinite; }
+  .hero-scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--orange), transparent); }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .hero-ball-deco { position: absolute; right: 8%; top: 50%; transform: translateY(-50%); width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(232,80,10,0.15); opacity: 0.5; }
+  .hero-ball-deco::before { content: ''; position: absolute; inset: 20px; border-radius: 50%; border: 1px solid rgba(232,80,10,0.1); }
+  .hero-ball-deco::after { content: ''; position: absolute; inset: 40px; border-radius: 50%; border: 1px solid rgba(232,80,10,0.08); }
+
+  /* GÉNÉRAL */
+  section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(232,80,10,0.3), transparent); }
+  .section-label { display: inline-flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); font-weight: 600; margin-bottom: 16px; }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--orange); }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: 2px; margin-bottom: 16px; color: var(--white); }
+  .section-intro { max-width: 680px; color: var(--grey-light); font-size: 15px; line-height: 1.8; margin-bottom: 60px; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* GLITCH */
+  .glitch { position: relative; }
+  .glitch.active::before { content: attr(data-text); position: absolute; left: -2px; top: 0; color: var(--orange); clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); opacity: 0.7; animation: glitch-top 0.15s linear; }
+  .glitch.active::after { content: attr(data-text); position: absolute; left: 2px; top: 0; color: var(--gold); clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); opacity: 0.5; animation: glitch-bot 0.15s linear; }
+  @keyframes glitch-top { 0% { transform: translate(-2px, -1px); } 50% { transform: translate(2px, 1px); } 100% { transform: translate(0); } }
+  @keyframes glitch-bot { 0% { transform: translate(2px, 1px); } 50% { transform: translate(-2px, -1px); } 100% { transform: translate(0); } }
+
+  /* HISTOIRE */
+  #histoire .histoire-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .histoire-timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item { display: flex; gap: 24px; position: relative; padding-bottom: 36px; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+  .timeline-dot { width: 12px; height: 12px; background: var(--orange); border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 12px rgba(232,80,10,0.5); margin-top: 4px; }
+  .timeline-line { width: 1px; flex: 1; background: linear-gradient(to bottom, var(--orange), rgba(232,80,10,0.1)); margin-top: 8px; }
+  .timeline-item:last-child .timeline-line { display: none; }
+  .timeline-content { flex: 1; }
+  .timeline-year { font-size: 10px; font-weight: 600; letter-spacing: 2px; color: var(--orange); text-transform: uppercase; margin-bottom: 6px; }
+  .timeline-title { font-family: 'Oswald', sans-serif; font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+  .timeline-text { font-size: 14px; color: var(--grey-light); line-height: 1.7; }
+  .histoire-right { display: flex; flex-direction: column; gap: 20px; }
+  .histoire-quote { border-left: 3px solid var(--orange); padding: 24px 28px; background: rgba(232,80,10,0.04); border-radius: 0 8px 8px 0; font-size: 17px; font-style: italic; color: var(--white); line-height: 1.7; }
+  .histoire-quote cite { display: block; margin-top: 12px; font-size: 11px; font-style: normal; letter-spacing: 2px; color: var(--orange); text-transform: uppercase; font-weight: 600; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stat-box { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 20px 16px; text-align: center; transition: border-color 0.3s; }
+  .stat-box:hover { border-color: rgba(232,80,10,0.35); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--orange); line-height: 1; }
+  .stat-label { font-size: 10px; letter-spacing: 1.5px; color: var(--grey); text-transform: uppercase; margin-top: 4px; }
+
+  /* LORE PROSE */
+  .lore-prose { display: flex; flex-direction: column; gap: 48px; margin-top: 60px; }
+  .lore-chapter { position: relative; padding-left: 28px; border-left: 3px solid rgba(232,80,10,0.25); transition: border-color 0.3s; }
+  .lore-chapter:hover { border-left-color: var(--orange); }
+  .lore-chapter-label { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .lore-chapter-title { font-family: 'Oswald', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 16px; letter-spacing: 0.5px; }
+  .lore-chapter-body { font-size: 14px; color: var(--grey-light); line-height: 1.9; }
+  .lore-chapter-body p { margin-bottom: 14px; }
+  .lore-chapter-body p:last-child { margin-bottom: 0; }
+
+  /* VISION */
+  #vision .vision-hero-text { font-family: 'Bebas Neue', sans-serif; font-size: clamp(32px, 5vw, 60px); line-height: 1.1; color: var(--white); margin-bottom: 40px; max-width: 800px; }
+  .vision-hero-text span { color: var(--orange); }
+  .vision-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; overflow: hidden; }
+  .vision-pillar { padding: 36px 24px; background: var(--card-bg); transition: background 0.3s; border-right: 1px solid rgba(255,255,255,0.04); }
+  .vision-pillar:last-child { border-right: none; }
+  .vision-pillar:hover { background: rgba(232,80,10,0.06); }
+  .pillar-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: rgba(232,80,10,0.2); line-height: 1; margin-bottom: 12px; }
+  .pillar-title { font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 10px; letter-spacing: 0.5px; }
+  .pillar-text { font-size: 13px; color: var(--grey); line-height: 1.6; }
+
+  /* ACTIVITÉS */
+  #activites { background: var(--dark); max-width: none; padding: 100px 40px; }
+  #activites .act-inner { max-width: 1200px; margin: 0 auto; }
+  .activites-tabs { display: flex; gap: 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; margin-bottom: 40px; width: fit-content; }
+  .act-tab { padding: 10px 24px; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; background: transparent; border: none; color: var(--grey); transition: all 0.2s; border-right: 1px solid rgba(255,255,255,0.08); }
+  .act-tab:last-child { border-right: none; }
+  .act-tab.active { background: var(--orange); color: var(--white); }
+  .act-tab:hover:not(.active) { color: var(--white); background: rgba(255,255,255,0.04); }
+  .act-panel { display: none; }
+  .act-panel.active { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .act-card { display: flex; gap: 20px; padding: 24px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; transition: all 0.3s; align-items: flex-start; }
+  .act-card:hover { border-color: rgba(232,80,10,0.25); background: rgba(232,80,10,0.03); }
+  .act-card-icon { font-size: 28px; flex-shrink: 0; width: 52px; height: 52px; background: rgba(232,80,10,0.08); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .act-card-body { flex: 1; }
+  .act-card-title { font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+  .act-card-text { font-size: 13px; color: var(--grey-light); line-height: 1.6; }
+  .illegal-badge { display: inline-block; padding: 2px 8px; background: rgba(200,0,0,0.15); border: 1px solid rgba(200,0,0,0.3); border-radius: 4px; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #ff4444; margin-bottom: 6px; }
+
+  /* OBJECTIFS */
+  .obj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .obj-card { padding: 28px 24px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; position: relative; overflow: hidden; transition: all 0.3s; }
+  .obj-card:hover { transform: translateY(-3px); border-color: rgba(232,80,10,0.25); }
+  .obj-card-tier { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .tier-court { color: #4CAF50; }
+  .tier-court::before { content: ''; display: inline-block; width: 6px; height: 6px; background: #4CAF50; border-radius: 50%; }
+  .tier-mid { color: var(--gold); }
+  .tier-mid::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+  .tier-long { color: var(--orange); }
+  .tier-long::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--orange); border-radius: 50%; }
+  .obj-card-title { font-family: 'Oswald', sans-serif; font-size: 17px; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+  .obj-card-text { font-size: 13px; color: var(--grey-light); line-height: 1.6; }
+
+  /* FACETTES */
+  #facettes { background: var(--dark); max-width: none; padding: 100px 40px; }
+  #facettes .fac-inner { max-width: 1200px; margin: 0 auto; }
+  .facettes-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px; }
+  .facette-block { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; overflow: hidden; }
+  .facette-header { padding: 24px 28px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; gap: 16px; }
+  .facette-header.legal { background: rgba(76,175,80,0.06); border-bottom-color: rgba(76,175,80,0.1); }
+  .facette-header.illegal { background: rgba(200,0,0,0.06); border-bottom-color: rgba(200,0,0,0.1); }
+  .facette-header-icon { font-size: 28px; }
+  .facette-header-title { font-family: 'Oswald', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); }
+  .facette-header-sub { font-size: 12px; color: var(--grey); margin-top: 2px; }
+  .facette-items { padding: 20px 28px; display: flex; flex-direction: column; gap: 16px; }
+  .facette-item { display: flex; gap: 14px; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .facette-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .facette-item-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+  .legal .facette-item-dot { background: #4CAF50; }
+  .illegal .facette-item-dot { background: #ff4444; }
+  .facette-item-title { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .facette-item-text { font-size: 13px; color: var(--grey-light); line-height: 1.5; }
+
+  /* MEMBRES */
+  .membres-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .membre-card { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; overflow: hidden; transition: all 0.3s; cursor: pointer; }
+  .membre-card:hover { border-color: rgba(232,80,10,0.35); transform: translateY(-4px); }
+  .membre-card.lead { border-color: rgba(200,169,110,0.35); }
+  .membre-card.lead .membre-role { background: var(--gold); color: #000; }
+  .membre-header { padding: 24px 20px 16px; background: var(--dark2); position: relative; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .membre-initials-badge { width: 52px; height: 52px; border-radius: 10px; background: rgba(232,80,10,0.1); border: 1px solid rgba(232,80,10,0.2); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; color: var(--orange); flex-shrink: 0; }
+  .membre-card.lead .membre-initials-badge { background: rgba(200,169,110,0.1); border-color: rgba(200,169,110,0.3); color: var(--gold); }
+  .membre-header-info { flex: 1; min-width: 0; }
+  .membre-role { display: inline-block; background: var(--orange); color: var(--white); font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; }
+  .membre-info { padding: 18px 16px; }
+  .membre-name { font-family: 'Oswald', sans-serif; font-size: 17px; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+  .membre-age { font-size: 11px; color: var(--grey); margin-bottom: 10px; }
+  .membre-desc { font-size: 12px; color: var(--grey-light); line-height: 1.5; margin-bottom: 12px; }
+  .membre-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .membre-tag { padding: 2px 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; font-size: 10px; color: var(--grey); letter-spacing: 0.5px; }
+
+  /* MODAL */
+  .membre-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 40px; }
+  .membre-modal-overlay.open { display: flex; }
+  .membre-modal { background: var(--dark2); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 48px; position: relative; }
+  .modal-close { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.06); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 18px; transition: background 0.2s; }
+  .modal-close:hover { background: rgba(232,80,10,0.2); }
+  .modal-header { margin-bottom: 32px; }
+  .modal-role { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .modal-name { font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: 2px; margin-bottom: 4px; }
+  .modal-age { font-size: 13px; color: var(--grey); }
+  .modal-section-title { font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .modal-text { font-size: 14px; color: var(--grey-light); line-height: 1.75; }
+  .modal-text p { margin-bottom: 12px; }
+  .modal-text p:last-child { margin-bottom: 0; }
+  .modal-objectives { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .modal-obj { padding: 14px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); }
+  .modal-obj-tier { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .modal-obj-tier.ct { color: #4CAF50; }
+  .modal-obj-tier.mt { color: var(--gold); }
+  .modal-obj-tier.lt { color: var(--orange); }
+  .modal-obj-text { font-size: 12px; color: var(--grey-light); line-height: 1.5; }
+
+  /* LEXIQUE */
+  #lexique { background: var(--dark); max-width: none; padding: 100px 40px; }
+  #lexique .lex-inner { max-width: 1200px; margin: 0 auto; }
+  .lexique-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .lexique-item { padding: 20px 22px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-left: 3px solid var(--orange); border-radius: 0 8px 8px 0; transition: all 0.2s; }
+  .lexique-item:hover { background: rgba(232,80,10,0.04); }
+  .lexique-term { font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .lexique-def { font-size: 13px; color: var(--grey-light); line-height: 1.5; }
+
+  /* LEAD */
+  #lead .lead-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 60px; align-items: start; }
+  .lead-left { position: sticky; top: 100px; }
+  .lead-avatar { width: 100%; aspect-ratio: 1; background: linear-gradient(135deg, var(--dark2), var(--dark)); border-radius: 12px; border: 1px solid rgba(200,169,110,0.25); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; position: relative; overflow: hidden; }
+  .lead-avatar::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(200,169,110,0.1), transparent 60%); }
+  .lead-initials { font-family: 'Bebas Neue', sans-serif; font-size: 80px; color: rgba(200,169,110,0.15); letter-spacing: 4px; }
+  .lead-badge { position: absolute; top: 16px; right: 16px; background: var(--gold); color: #000; font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; }
+  .lead-name { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 3px; color: var(--white); margin-bottom: 4px; }
+  .lead-pseudo { font-size: 12px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+  .lead-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .lead-stat { padding: 12px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; text-align: center; }
+  .lead-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--gold); line-height: 1; }
+  .lead-stat-label { font-size: 9px; letter-spacing: 1px; color: var(--grey); text-transform: uppercase; margin-top: 3px; }
+  .lead-right { display: flex; flex-direction: column; gap: 28px; }
+  .lead-block { padding: 28px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; }
+  .lead-block-title { font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .lead-block-title::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.06); }
+  .lead-xp-list { display: flex; flex-direction: column; gap: 10px; }
+  .lead-xp-item { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--grey-light); }
+  .lead-xp-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+  .lead-xp-item strong { color: var(--white); font-weight: 600; }
+
+  /* QUARTIER */
+  #quartier { background: var(--dark); max-width: none; padding: 100px 40px; }
+  #quartier .q-inner { max-width: 1200px; margin: 0 auto; }
+  .quartier-map { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; overflow: hidden; margin-top: 48px; }
+  .qmap-header { padding: 20px 28px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; gap: 12px; }
+  .qmap-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .qmap-dot.red { background: #ff5f57; }
+  .qmap-dot.yellow { background: #febc2e; }
+  .qmap-dot.green { background: #28c840; }
+  .qmap-title { font-size: 12px; font-weight: 600; color: var(--grey); letter-spacing: 1px; margin-left: 4px; }
+  .qmap-body { padding: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .qmap-location { padding: 20px; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; transition: all 0.3s; position: relative; overflow: hidden; }
+  .qmap-location::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .qmap-location.basket::before { background: var(--orange); }
+  .qmap-location.commerce::before { background: var(--gold); }
+  .qmap-location.asso::before { background: #4CAF50; }
+  .qmap-location.eglise::before { background: #9b59b6; }
+  .qmap-location:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.12); }
+  .qmap-loc-icon { font-size: 24px; margin-bottom: 10px; }
+  .qmap-loc-name { font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+  .qmap-loc-desc { font-size: 12px; color: var(--grey-light); line-height: 1.5; }
+  .qmap-loc-type { display: inline-block; margin-top: 10px; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; }
+  .qmap-location.basket .qmap-loc-type { background: rgba(232,80,10,0.15); color: var(--orange); }
+  .qmap-location.commerce .qmap-loc-type { background: rgba(200,169,110,0.15); color: var(--gold); }
+  .qmap-location.asso .qmap-loc-type { background: rgba(76,175,80,0.15); color: #4CAF50; }
+  .qmap-location.eglise .qmap-loc-type { background: rgba(155,89,182,0.15); color: #9b59b6; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .nav-mobile-toggle { display: flex; }
+    #histoire .histoire-grid { grid-template-columns: 1fr; }
+    .vision-pillars { grid-template-columns: repeat(2, 1fr); }
+    .vision-pillar { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .act-panel.active { grid-template-columns: 1fr; }
+    .obj-grid { grid-template-columns: 1fr; }
+    .membres-grid { grid-template-columns: repeat(2, 1fr); }
+    .lexique-grid { grid-template-columns: 1fr; }
+    #lead .lead-layout { grid-template-columns: 1fr; }
+    .lead-left { position: static; }
+    .modal-objectives { grid-template-columns: 1fr; }
+    .facettes-layout { grid-template-columns: 1fr; }
+    .qmap-body { grid-template-columns: 1fr; }
+    section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-court">
+    <div class="loader-hoop-left"></div>
+    <div class="loader-hoop"></div>
+    <div class="ball"></div>
+  </div>
+  <div>
+    <div class="loader-text">PARKSIDE<br>HUSTLERS</div>
+    <div class="loader-sub">PSH · FlashBack RP</div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:12px;width:200px;">
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+    <div class="loader-lines">
+      <div class="loader-line"></div><div class="loader-line"></div><div class="loader-line"></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    PSH
+  </a>
+  <ul class="nav-links">
+    <li><a href="#histoire">Histoire</a></li>
+    <li><a href="#lore">Lore</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#quartier">Quartier</a></li>
+    <li><a href="#activites">Activités</a></li>
+    <li><a href="#membres">Membres</a></li>
+    <li><a href="#lexique">Lexique</a></li>
+    <li><a href="#lead">Lead</a></li>
+    <li><a href="#final">Final</a></li>
+  </ul>
+  <div class="nav-mobile-toggle" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-ball-deco"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">FlashBack RP · South Side · Basketball</div>
+    <h1 class="hero-title glitch" data-text="PARKSIDE">
+      PARKSIDE
+      <span class="hero-title-accent glitch" data-text="HUSTLERS">HUSTLERS</span>
+    </h1>
+    <div class="hero-subtitle">PSH · ParkSide Hood</div>
+    <p class="hero-desc">
+      Un hood. Une famille. Une histoire qui se joue sur le bitume, autour d'un panier de basket, entre les murs d'une église et les ruelles du South Side. Ce qu'on construit ici, on le construit pour durer.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">🏀 Basketball</span>
+      <span class="tag">⛪ Foi</span>
+      <span class="tag">🏪 Commerces</span>
+      <span class="tag">📚 ParkSide Foundation</span>
+      <span class="tag">🔥 Rue</span>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      Scroll
+    </div>
+  </div>
+</section>
+
+<!-- HISTOIRE -->
+<section id="histoire">
+  <div class="section-label">Notre récit</div>
+  <h2 class="section-title glitch" data-text="HISTOIRE">HISTOIRE</h2>
+  <p class="section-intro">
+    Tout commence sur un terrain fissuré, dans un hood que personne ne regardait. Quelques gosses, un ballon, et cette conviction que cet endroit pouvait devenir quelque chose.
+  </p>
+  <div class="histoire-grid">
+    <div class="histoire-timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-left"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-year">Les débuts — Le ciment comme terrain</div>
+          <div class="timeline-title">ParkSide Park, avant tout</div>
+          <div class="timeline-text">Il y avait ce terrain au fond du hood. Un panier rouillé, des lignes effacées, du béton qui s'émiettait par endroits. Personne ne l'entretenait. Mais chaque après-midi, ils étaient là. Dix, quinze gamins à se disputer le ballon jusqu'au soir. Jamal Kunta était toujours parmi les premiers à arriver et le dernier à repartir.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-left"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-year">La convergence</div>
+          <div class="timeline-title">Des visages, une habitude</div>
+          <div class="timeline-text">Les matchs du soir ont une façon d'effacer les formalités. Marcus Webb venait pour le jeu. Isaiah Brooks apportait de la musique. Elijah Johnson gagnait presque tout le temps sans dire grand-chose. Au fil des semaines, les dynamiques se sont installées. Ce n'était plus juste du basket. C'était un rythme commun.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-left"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-year">La tension</div>
+          <div class="timeline-title">La rue entre dans l'équation</div>
+          <div class="timeline-text">Un soir, un groupe extérieur est venu sur le terrain. Pas pour jouer. Pour marquer le spot comme le leur. Ce qui s'est passé ensuite n'a pas duré longtemps, mais ça a tout changé. Pour la première fois, ils ont agi ensemble, coordonnés, sans se consulter. Ce réflexe collectif face à une menace a été le vrai acte fondateur des PSH.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-left"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-year">La fondation</div>
+          <div class="timeline-title">Poser les bases</div>
+          <div class="timeline-text">Jamal a réuni tout le monde deux jours après. Pas de discours. Juste une question : est-ce qu'on veut juste défendre un terrain, ou est-ce qu'on veut faire quelque chose de cet endroit ? La réponse a été unanime. Le hood, les commerces, l'église du coin, la Foundation. Tout s'est construit autour d'une seule conviction : on reste ici, et on fait en sorte que ça compte.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-left"><div class="timeline-dot"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-year">Aujourd'hui</div>
+          <div class="timeline-title">ParkSide Hustlers</div>
+          <div class="timeline-text">Huit gars. Un hood entier à faire vivre. La facette légale qui tient la façade, la rue qui finance ce que le légal ne couvre pas encore, une Foundation en chantier, une église comme boussole morale. Et sur tout ça, un terrain de basket qui tourne chaque soir. Parce que tout a commencé là.</div>
+        </div>
+      </div>
+    </div>
+    <div class="histoire-right reveal">
+      <div class="histoire-quote">
+        On n'a pas grandi dans un quartier propre. On n'a pas eu de filets tout neufs, ni de parquet ciré. Ce qu'on a eu c'est du ciment, du bruit et des gens qui avaient rien à perdre. C'est justement ça qui nous a rendus solides.
+        <cite>Jamal Kunta</cite>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num">8</div><div class="stat-label">Membres</div></div>
+        <div class="stat-box"><div class="stat-num">1</div><div class="stat-label">Hood</div></div>
+        <div class="stat-box"><div class="stat-num">∞</div><div class="stat-label">Ambition</div></div>
+      </div>
+      <div style="padding:24px;background:var(--card-bg);border:1px solid rgba(255,255,255,0.06);border-radius:10px;">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);margin-bottom:14px;font-weight:600;">Ce qu'on porte</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:12px;align-items:center;font-size:13px;color:var(--grey-light);"><span style="color:var(--orange);">🏀</span>Le basketball comme langage et comme loi du hood</div>
+          <div style="display:flex;gap:12px;align-items:center;font-size:13px;color:var(--grey-light);"><span style="color:var(--orange);">✊</span>La loyauté au-dessus de tout, sang ou pas sang</div>
+          <div style="display:flex;gap:12px;align-items:center;font-size:13px;color:var(--grey-light);"><span style="color:var(--orange);">⛪</span>La foi comme ancrage, pas comme décor</div>
+          <div style="display:flex;gap:12px;align-items:center;font-size:13px;color:var(--grey-light);"><span style="color:var(--orange);">📚</span>Donner au hood ce que le hood ne nous a pas donné</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- LORE -->
+<section id="lore" style="background:linear-gradient(to bottom,var(--black),var(--dark),var(--black));max-width:none;padding:100px 40px;">
+  <div class="lore-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">L'histoire complète</div>
+    <h2 class="section-title glitch" data-text="LORE">LORE</h2>
+    <p class="section-intro">
+      Ce qui nous a construits. Depuis l'enfance dans ce hood jusqu'à ce qu'on est aujourd'hui. Les drames, les choix, les gens qui ont compté, ceux qu'on a perdus, et ce qui nous a poussés à rester malgré tout.
+    </p>
+
+    <div class="lore-prose">
+
+      <div class="lore-chapter reveal">
+        <div class="lore-chapter-label">Chapitre I - L'enfance</div>
+        <div class="lore-chapter-title">Grandir dans le ParkSide Hood</div>
+        <div class="lore-chapter-body">
+          <p>Le ParkSide Hood n'a jamais été un endroit où on choisissait de vivre. On y naissait, on y grandissait, et on décidait plus tard si on y restait ou si on se barrait. La majorité se barrait. Ou essayait. Les autres y restaient, parfois par amour du coin, parfois parce qu'ils n'avaient pas vraiment le choix.</p>
+          <p>Dans les années qui ont précédé la formation des PSH, le hood ressemblait à beaucoup d'autres : des immeubles qui fatiguent, des commerces qui ferment un par un, des jeunes qui traînent parce qu'il n'y a pas grand-chose d'autre à faire. La supérette du coin était tenue par un vieux qui connaissait tout le monde par leur prénom. L'église au bout de la rue tenait à bout de bras une communauté qui n'avait pas beaucoup de raisons de tenir ensemble. Et puis il y avait ce terrain de basket au fond du Park, entre deux bâtiments, qu'on atteignait en passant sous une canalisation et en longeant un mur tagué depuis des années.</p>
+          <p>C'est là que la plupart d'entre eux ont grandi. Pas dans les salles de classe, pas vraiment dans les maisons. Sur ce terrain. L'été, ils y étaient dès le matin. L'hiver, ils tenaient jusqu'à ce que leurs mains ne puissent plus tenir le ballon. Le terrain avait quelque chose que les vraies salles n'avaient pas : personne ne leur demandait de partir.</p>
+        </div>
+      </div>
+
+      <div class="lore-chapter reveal">
+        <div class="lore-chapter-label">Chapitre II - Les premières pertes</div>
+        <div class="lore-chapter-title">Ce que le hood enlève</div>
+        <div class="lore-chapter-body">
+          <p>Ils avaient treize, quatorze ans quand les premières choses graves ont commencé à arriver. Pas à eux directement, mais autour d'eux. Un cousin de Marcus arrêté pour une affaire qui n'était même pas vraiment la sienne. Un ami d'Elijah tué lors d'un règlement de comptes dans un hood voisin, une histoire de territoire et d'argent dont les gosses comme eux ne comprenaient même pas encore toutes les dimensions. La mort du frère d'Elijah, à dix-sept ans, a été le moment le plus sombre de cette période. Une fusillade un samedi soir. Pas de logique, pas de raison compréhensible pour ceux qui restaient. Juste l'absence, subite et permanente.</p>
+          <p>Ces événements n'ont pas brisé le groupe. Ils l'ont soudé d'une façon que rien d'autre n'aurait pu faire. Quand tu traverses des choses comme ça avec des gens, tu ne les regardes plus pareil. Ils ne sont plus juste des potes du terrain. Ils deviennent quelque chose d'autre, un mot qu'on n'utilise pas toujours mais qu'on sent : famille.</p>
+          <p>Nathaniel Cole, qui avait grandi entre l'église et la rue, était souvent celui qui mettait des mots sur ce que les autres ressentaient sans savoir l'exprimer. Il avait cette capacité à nommer les choses sans les dramatiser. C'est lui qui a parlé en premier de "faire quelque chose" avec tout ça. Pas de la vengeance. Quelque chose de constructif. Personne n'avait encore les mots pour définir ce que ce serait, mais l'idée était là.</p>
+        </div>
+      </div>
+
+      <div class="lore-chapter reveal">
+        <div class="lore-chapter-label">Chapitre III - L'incident fondateur</div>
+        <div class="lore-chapter-title">Le soir où tout a changé</div>
+        <div class="lore-chapter-body">
+          <p>Il y avait eu des tensions avec un groupe du hood voisin depuis plusieurs semaines. Des véhicules qui ralentissaient trop près du Park, des regards qui duraient trop longtemps, des petites provocations qui s'accumulaient. Personne ne voulait vraiment y croire, comme si nommer le problème allait le rendre réel.</p>
+          <p>Un soir de septembre, ils sont venus à six sur le terrain. Pas pour jouer. Ils ont demandé aux gars de dégager, en affirmant que le spot leur appartenait désormais. Ce qui s'est passé ensuite n'a duré que quelques minutes. Pas d'armes, pas de sang. Juste cinq contre six, le terrain comme seul enjeu, et une coordination entre eux que personne n'avait planifiée. Jamal au centre, calme, qui parlait. Marcus derrière, prêt. Elijah sur le côté, immobile comme une menace qui n'a pas encore besoin de se déployer. Isaiah qui avait déjà appelé les autres. De'Vonte qui avait amené une voiture sans qu'on lui demande.</p>
+          <p>Le groupe voisin est reparti. Le terrain était resté le leur. Et ce soir-là, pour la première fois, ils ont compris qu'ils étaient devenus quelque chose ensemble sans jamais l'avoir décidé. Deux jours plus tard, Jamal a posé la question : est-ce qu'on officialise ça ou pas ? La réponse a été oui.</p>
+        </div>
+      </div>
+
+      <div class="lore-chapter reveal">
+        <div class="lore-chapter-label">Chapitre IV - La construction</div>
+        <div class="lore-chapter-title">Bâtir quelque chose de réel</div>
+        <div class="lore-chapter-body">
+          <p>Les premières semaines après la formation officielle des PSH ont été moins dramatiques qu'on aurait pu le croire. Il n'y a pas eu de grande cérémonie, pas de serment. Il y a eu des décisions pratiques. Darius Reeves avait des contacts pour reprendre la gestion du LTD du coin, dont l'ancien gérant venait de partir. Jamal a dit oui. Isaiah avait une idée pour un salon de coiffure dans un local vide à deux rues du Park. Jamal a dit oui à ça aussi.</p>
+          <p>La rue, elle, s'est imposée naturellement. Pas comme un plan, mais comme une nécessité. Malik Turner, qui venait d'arriver d'un autre hood après un conflit qui avait mal tourné, avait des connexions et un savoir-faire que le groupe n'avait pas encore. Marcus l'a intégré rapidement. Elijah a regardé sans rien dire. Cette tension entre les deux dure encore aujourd'hui.</p>
+          <p>C'est durant cette période que l'idée du Street Pound a émergé. Pas d'un coup, pas d'une réunion. Plutôt d'une conversation un soir sur le terrain, entre De'Vonte qui parlait de voitures et Marcus qui réfléchissait à haute voix sur les leviers de revenus disponibles. Le schéma s'est dessiné progressivement : des véhicules récupérés, mis en lumière sur les réseaux du hood, et une négociation de restitution contre compensation. Simple, discret, reproductible.</p>
+        </div>
+      </div>
+
+      <div class="lore-chapter reveal">
+        <div class="lore-chapter-label">Chapitre V - La foi et la rue</div>
+        <div class="lore-chapter-title">L'église comme ligne de fracture</div>
+        <div class="lore-chapter-body">
+          <p>Nathaniel Cole a toujours maintenu un lien avec l'église du hood. Fils de diacre, il connaissait le pasteur depuis l'enfance. Ces deux mondes, la foi et la rue, coexistaient en lui sans que ça le détruise, mais pas sans que ça le pèse non plus. Il parlait souvent au groupe de ce qu'il voulait faire avec la Foundation. Une salle, des cours, des gens de l'extérieur qui viendraient parler aux jeunes du hood. Pas pour leur dire de ne pas faire de bêtises. Pour leur montrer ce qui existe au-delà du périmètre qu'ils connaissent.</p>
+          <p>Le pasteur a été la première personne extérieure aux PSH à qui Jamal a parlé franchement de ce qu'ils construisaient. Pas tout, pas les détails de la rue. Mais l'intention globale : ancrer quelque chose de positif dans le hood, créer de la stabilité là où il n'y en avait pas. Le pasteur avait entendu ce genre de discours avant. Il a dit qu'il jugerait sur les actes.</p>
+          <p>La Foundation reste un projet en tension permanente avec la facette illégale des PSH. Nathaniel le dit en réunion, régulièrement, sans se cacher. Il y a des moments où Jamal lui donne raison en silence. Et des moments où les besoins financiers parlent plus fort que les principes. Ce tiraillement n'a pas de résolution propre. Il fait partie de ce qu'on est.</p>
+        </div>
+      </div>
+
+      <div class="lore-chapter reveal">
+        <div class="lore-chapter-label">Chapitre VI - Le hood aujourd'hui</div>
+        <div class="lore-chapter-title">Ce que ParkSide est devenu</div>
+        <div class="lore-chapter-body">
+          <p>Les PSH tiennent le ParkSide Hood depuis assez longtemps maintenant pour que les gens du coin sachent qui ils sont. Pas par peur. Par habitude et par présence. Le LTD tourne. Le Barbershop tourne. Le terrain de basket accueille des matchs presque tous les jours et des tournois organisés plusieurs fois par an. Les Hood Days ont commencé à devenir un rendez-vous attendu du coin : grillades, musique, jeux de rue, rassemblements de voitures et de motos, un moment où même les tensions s'apaisent le temps d'une journée.</p>
+          <p>Il y a une tension latente avec un groupe installé sur un secteur adjacent. Rien d'ouvert, rien d'officiel. Des présences qui se cherchent des raisons, des deals qui se font trop près de la limite. Les PSH ne cherchent pas ça. Mais ils ne reculent pas non plus.</p>
+          <p>La Foundation avance lentement, par petites étapes. La salle existe. Les premiers ateliers ont eu lieu. Nathaniel Cole y met une énergie que peu de gens comprennent vraiment dans le groupe, mais que personne ne remet en question non plus. Parce que tout le monde sait, au fond, que c'est peut-être la seule chose qu'on construira ici qui restera après tout le reste.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="section-label">Notre cap</div>
+  <div class="vision-hero-text reveal">
+    Faire vivre un hood.<br>
+    Construire une <span>vraie histoire.</span><br>
+    Laisser quelque chose.
+  </div>
+  <p class="section-intro reveal">
+    Les PSH ne cherchent pas à dominer une zone ou à accumuler du pouvoir pour le principe. Ce qu'on veut c'est construire un écosystème cohérent, une identité de hood reconnaissable, une histoire qui s'écrit dans la durée.
+  </p>
+  <div class="vision-pillars reveal">
+    <div class="vision-pillar">
+      <div class="pillar-num">01</div>
+      <div class="pillar-title">Ancrage territorial</div>
+      <div class="pillar-text">Rester dans le hood. Le faire vivre. Créer des interactions organiques sur notre terrain, dans nos commerces, autour du Park Court.</div>
+    </div>
+    <div class="vision-pillar">
+      <div class="pillar-num">02</div>
+      <div class="pillar-title">Économie réelle</div>
+      <div class="pillar-text">LTD, Barbershop, activités de rue. Des commerces qui tournent, qui créent du passage, qui donnent des raisons d'interagir avec le reste du hood.</div>
+    </div>
+    <div class="vision-pillar">
+      <div class="pillar-num">03</div>
+      <div class="pillar-title">Impact communautaire</div>
+      <div class="pillar-text">La ParkSide Foundation comme projet de fond. Des cours, des intervenants, des activités pour le hood. Un groupe qui construit, pas juste qui occupe.</div>
+    </div>
+    <div class="vision-pillar">
+      <div class="pillar-num">04</div>
+      <div class="pillar-title">Dualité assumée</div>
+      <div class="pillar-text">La rue est là. On ne l'efface pas et on ne s'en excuse pas. Elle sert l'histoire, elle génère des tensions. Elle fait partie de ce qu'on est.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUARTIER -->
+<section id="quartier" style="background:var(--dark);max-width:none;padding:100px 40px;">
+  <div class="q-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">Nos lieux</div>
+    <h2 class="section-title glitch" data-text="LE HOOD">LE HOOD</h2>
+    <p class="section-intro">
+      Chaque adresse est une raison d'être là. On ne squatte pas un coin de carte. On construit un ensemble de lieux qui ont chacun leur rôle, leur énergie, leur public.
+    </p>
+    <div class="quartier-map reveal">
+      <div class="qmap-header">
+        <div class="qmap-dot red"></div><div class="qmap-dot yellow"></div><div class="qmap-dot green"></div>
+        <div class="qmap-title">PARKSIDE HOOD - VUE D'ENSEMBLE</div>
+      </div>
+      <div class="qmap-body">
+        <div class="qmap-location basket">
+          <div class="qmap-loc-icon">🏀</div>
+          <div class="qmap-loc-name">Park Court</div>
+          <div class="qmap-loc-desc">Le terrain de basket réhabilité par les PSH. Tournois, matchs quotidiens, Hood Days. L'épicentre du hood, le lieu autour duquel tout gravite.</div>
+          <div class="qmap-loc-type">Point central</div>
+        </div>
+        <div class="qmap-location commerce">
+          <div class="qmap-loc-icon">🏪</div>
+          <div class="qmap-loc-name">LTD ParkSide</div>
+          <div class="qmap-loc-desc">La supérette du hood. Tenue par les PSH. Premier point de contact avec le voisinage, vitrine légale du groupe, flux constant de passage.</div>
+          <div class="qmap-loc-type">Commerce légal</div>
+        </div>
+        <div class="qmap-location commerce">
+          <div class="qmap-loc-icon">✂️</div>
+          <div class="qmap-loc-name">Fade & Fresh Barbershop</div>
+          <div class="qmap-loc-desc">Le salon d'Isaiah Brooks. On vient pour la coupe, on reste pour l'ambiance. Tout le monde parle dans un Barbershop.</div>
+          <div class="qmap-loc-type">Commerce légal</div>
+        </div>
+        <div class="qmap-location eglise">
+          <div class="qmap-loc-icon">⛪</div>
+          <div class="qmap-loc-name">Église du Hood</div>
+          <div class="qmap-loc-desc">À deux rues du terrain. Offices, cérémonies, silences. Un endroit où même les plus durs du groupe viennent parfois s'asseoir. La boussole morale du hood.</div>
+          <div class="qmap-loc-type">Foi et communauté</div>
+        </div>
+        <div class="qmap-location asso">
+          <div class="qmap-loc-icon">📚</div>
+          <div class="qmap-loc-name">Salle ParkSide Foundation</div>
+          <div class="qmap-loc-desc">La salle polyvalente de la Foundation. Cours, ateliers, réunions, intervenants extérieurs. Le projet de Nathaniel Cole. Ce que le hood peut devenir si on l'aide.</div>
+          <div class="qmap-loc-type">Foundation</div>
+        </div>
+        <div class="qmap-location basket">
+          <div class="qmap-loc-icon">🔒</div>
+          <div class="qmap-loc-name">Le Bloc</div>
+          <div class="qmap-loc-desc">L'arrière du hood. Là où les deals se font, où les règlements de compte se gèrent, où personne ne pose de questions. Connu de tous, officiellement inexistant.</div>
+          <div class="qmap-loc-type">Discret</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ACTIVITÉS -->
+<section id="activites" style="background:var(--dark);max-width:none;padding:100px 40px;">
+  <div class="act-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">Ce qu'on fait</div>
+    <h2 class="section-title glitch" data-text="ACTIVITÉS">ACTIVITÉS</h2>
+    <p class="section-intro">Les PSH ne se résument pas à une seule facette. Notre quotidien alterne entre le légal, le communautaire et le dark. Tout coexiste, tout s'alimente.</p>
+    <div class="activites-tabs">
+      <button class="act-tab active" onclick="switchTab('legal', this)">⚖️ Légal</button>
+      <button class="act-tab" onclick="switchTab('communautaire', this)">🤝 Communautaire</button>
+      <button class="act-tab" onclick="switchTab('illegal', this)">🔥 Illégal</button>
+    </div>
+
+    <div id="tab-legal" class="act-panel active">
+      <div class="act-card reveal">
+        <div class="act-card-icon">🏪</div>
+        <div class="act-card-body">
+          <div class="act-card-title">LTD ParkSide</div>
+          <div class="act-card-text">Tenue quotidienne de la supérette du hood. Approvisionnement, vente, relations avec le voisinage. Le LTD est la façade la plus propre des PSH. Tout le monde y passe. C'est aussi le meilleur poste d'observation du coin.</div>
+        </div>
+      </div>
+      <div class="act-card reveal reveal-delay-1">
+        <div class="act-card-icon">✂️</div>
+        <div class="act-card-body">
+          <div class="act-card-title">Fade & Fresh Barbershop</div>
+          <div class="act-card-text">Rendez-vous, coupes, ambiance. Le Barbershop est un lieu de confiance où tout le monde se détend et parle librement. Isaiah Brooks récupère plus d'informations en une journée que la plupart des gens en une semaine.</div>
+        </div>
+      </div>
+      <div class="act-card reveal reveal-delay-2">
+        <div class="act-card-icon">🏀</div>
+        <div class="act-card-body">
+          <div class="act-card-title">Tournois et matchs</div>
+          <div class="act-card-text">Organisation de tournois sur le Park Court. Ouvert à d'autres secteurs, d'autres groupes. Le basketball comme outil de rayonnement. Les alliances se nouent sur le terrain autant qu'en dehors. Et les rivalités aussi.</div>
+        </div>
+      </div>
+      <div class="act-card reveal reveal-delay-3">
+        <div class="act-card-icon">🎉</div>
+        <div class="act-card-body">
+          <div class="act-card-title">Hood Days</div>
+          <div class="act-card-text">Les grandes journées du hood. Matchs de basket, jeux de rue, grillades, musique, rassemblements de voitures et de motos, ambiance totale. Le hood sort, se montre, célèbre. Les Hood Days sont la vitrine des PSH et un moment de trêve non-dit avec le reste du monde.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-communautaire" class="act-panel">
+      <div class="act-card">
+        <div class="act-card-icon">📚</div>
+        <div class="act-card-body">
+          <div class="act-card-title">Cours - ParkSide Foundation</div>
+          <div class="act-card-text">Des sessions organisées dans la salle polyvalente. Cours pratiques, aide aux démarches, intervenants du hood. Le projet de fond de Nathaniel Cole. Pas de la charité, juste des portes qu'on ouvre pour ceux qui n'ont pas le pass.</div>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-card-icon">⛪</div>
+        <div class="act-card-body">
+          <div class="act-card-title">Cérémonies et offices</div>
+          <div class="act-card-text">Présence aux offices, aux enterrements, aux mariages. Ces moments de rituel ancrés dans la vie du hood créent des liens que rien d'autre ne peut créer. Les PSH participent. La foi n'est pas une performance ici, c'est une présence.</div>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-card-icon">🎤</div>
+        <div class="act-card-body">
+          <div class="act-card-title">Intervenants extérieurs</div>
+          <div class="act-card-text">Faire venir des gens de l'extérieur pour parler au hood. Des anciens de la rue reconvertis, des artisans, des gens qui ont eu une trajectoire différente. Pas pour moraliser, juste pour montrer que d'autres chemins existent.</div>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-card-icon">🏘️</div>
+        <div class="act-card-body">
+          <div class="act-card-title">Vie du hood</div>
+          <div class="act-card-text">Entretien du terrain, présence sur les points de vie du coin, médiation entre habitants. Les PSH ne se contentent pas d'occuper le hood. Ils en font partie, ils en prennent soin à leur façon.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-illegal" class="act-panel">
+      <div class="act-card">
+        <div class="act-card-icon">💊</div>
+        <div class="act-card-body">
+          <div class="illegal-badge">Illégal</div>
+          <div class="act-card-title">Deal et distribution</div>
+          <div class="act-card-text">Réseau de distribution centré sur le hood. Points de vente mobiles, rotation régulière, hiérarchie de revendeurs discrète. Le LTD couvre une partie de la logistique. Le business tourne en dessous du visible.</div>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-card-icon">🚗</div>
+        <div class="act-card-body">
+          <div class="illegal-badge">Illégal</div>
+          <div class="act-card-title">Street Pound</div>
+          <div class="act-card-text">Des véhicules qui disparaissent, qui réapparaissent sur les réseaux du hood, et dont les propriétaires doivent négocier la restitution contre compensation. Logistique rodée, discrétion totale. Une activité à part entière qui demande du réseau et de l'organisation.</div>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-card-icon">🥊</div>
+        <div class="act-card-body">
+          <div class="illegal-badge">Illégal</div>
+          <div class="act-card-title">Protection du territoire</div>
+          <div class="act-card-text">Toute intrusion non sollicitée sur le ParkSide Hood est traitée. Rixe, avertissement, escalade graduée. Les PSH ne cherchent pas les conflits. Mais ils les finissent. Le hood est leur responsabilité.</div>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-card-icon">🎲</div>
+        <div class="act-card-body">
+          <div class="illegal-badge">Illégal</div>
+          <div class="act-card-title">Jeux clandestins</div>
+          <div class="act-card-text">Jeux de dés, jeux de cartes, paris sur les matchs de basket. Une économie parallèle discrète qui attire des gens de tout horizon et crée des dettes utiles. Tout se passe en petit comité, dans des spots qui changent régulièrement.</div>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-card-icon">🔫</div>
+        <div class="act-card-body">
+          <div class="illegal-badge">Illégal</div>
+          <div class="act-card-title">Trafic secondaire</div>
+          <div class="act-card-text">Un canal de revente d'armement léger selon les opportunités. Pas le cœur du business, géré par un nombre restreint de membres. Source d'alliances et de liquidités d'urgence quand les autres flux se tarissent.</div>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-card-icon">👁️</div>
+        <div class="act-card-body">
+          <div class="illegal-badge">Illégal</div>
+          <div class="act-card-title">Renseignement de rue</div>
+          <div class="act-card-text">Le Barbershop, le LTD et le terrain de basket sont trois points d'écoute permanents. Les PSH savent ce qui se passe dans le secteur avant la plupart des autres groupes. Cette information se monnaie quand c'est pertinent.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- OBJECTIFS -->
+<section id="objectifs">
+  <div class="section-label">Roadmap</div>
+  <h2 class="section-title glitch" data-text="OBJECTIFS">OBJECTIFS</h2>
+  <p class="section-intro">Des objectifs concrets à différentes échéances. Pas des grades à monter, des histoires à écrire.</p>
+  <div class="obj-grid">
+    <div class="obj-card reveal"><div class="obj-card-tier"><span class="tier-court">Court terme</span></div><div class="obj-card-title">Ouvrir le Barbershop</div><div class="obj-card-text">Lancer Fade & Fresh opérationnel. Créer une clientèle régulière dans le hood et poser le salon comme premier ancrage légal visible des PSH.</div></div>
+    <div class="obj-card reveal reveal-delay-1"><div class="obj-card-tier"><span class="tier-court">Court terme</span></div><div class="obj-card-title">Premier tournoi sur le Court</div><div class="obj-card-text">Organiser un tournoi de basket ouvert. Inviter des groupes extérieurs. Poser le Park Court comme territoire neutre de compétition et de rencontre.</div></div>
+    <div class="obj-card reveal reveal-delay-2"><div class="obj-card-tier"><span class="tier-court">Court terme</span></div><div class="obj-card-title">Premier Hood Day</div><div class="obj-card-text">Organiser la première grande journée du hood. Grillades, musique, basket, rassemblement. Montrer que le ParkSide est vivant et que les PSH en sont le moteur.</div></div>
+    <div class="obj-card reveal"><div class="obj-card-tier"><span class="tier-mid">Moyen terme</span></div><div class="obj-card-title">Lancer la ParkSide Foundation</div><div class="obj-card-text">Ouvrir officiellement la Foundation, organiser les premiers cours et ateliers. Que la salle polyvalente devienne un espace reconnu dans le hood.</div></div>
+    <div class="obj-card reveal reveal-delay-1"><div class="obj-card-tier"><span class="tier-mid">Moyen terme</span></div><div class="obj-card-title">Structurer le Street Pound</div><div class="obj-card-text">Mettre en place une organisation rodée autour des vols de véhicules et de la négociation de restitution. Discrétion maximale, réseau solide, compensation fiable.</div></div>
+    <div class="obj-card reveal reveal-delay-2"><div class="obj-card-tier"><span class="tier-mid">Moyen terme</span></div><div class="obj-card-title">Tisser deux alliances clés</div><div class="obj-card-text">Établir des relations formelles avec d'autres groupes du secteur via le basketball ou les commerces. Des partenariats choisis, pas des obligations subies.</div></div>
+    <div class="obj-card reveal"><div class="obj-card-tier"><span class="tier-long">Long terme</span></div><div class="obj-card-title">Le hood comme institution</div><div class="obj-card-text">Que le ParkSide Hood soit un lieu reconnu, avec une identité propre. Que les gens viennent naturellement dans notre coin pour le basket, le barbier, les événements.</div></div>
+    <div class="obj-card reveal reveal-delay-1"><div class="obj-card-tier"><span class="tier-long">Long terme</span></div><div class="obj-card-title">Transition économique</div><div class="obj-card-text">Réduire la dépendance à l'illégal en développant les revenus légaux. Que les commerces du hood se financent seuls, sans avoir besoin de la rue pour survivre.</div></div>
+    <div class="obj-card reveal reveal-delay-2"><div class="obj-card-tier"><span class="tier-long">Long terme</span></div><div class="obj-card-title">Laisser un héritage</div><div class="obj-card-text">Que les PSH soient une référence. Une histoire qu'on peut raconter, des arcs qui marquent, un hood qui a vraiment vécu. Pas un groupe éphémère. Quelque chose qui dure.</div></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- AMBITIONS -->
+<section id="ambitions" style="background:var(--dark);max-width:none;padding:100px 40px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">Le grand dessein</div>
+    <h2 class="section-title glitch" data-text="AMBITIONS">AMBITIONS</h2>
+    <p class="section-intro">Au-delà des objectifs. Ce qu'on veut être, ce qu'on veut prouver, ce qu'on veut laisser derrière nous.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div style="padding:28px;background:var(--card-bg);border:1px solid rgba(255,255,255,0.06);border-radius:10px;border-left:4px solid var(--orange);">
+          <div style="font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:10px;">Prouver qu'un groupe de rue peut avoir une âme</div>
+          <div style="font-size:13px;color:var(--grey-light);line-height:1.7;">Les PSH portent une facette illégale et un projet communautaire en même temps. Pas pour avoir bonne presse. Parce que les deux sont vrais. Cette coexistence est ce qui rend l'histoire intéressante.</div>
+        </div>
+        <div style="padding:28px;background:var(--card-bg);border:1px solid rgba(255,255,255,0.06);border-radius:10px;border-left:4px solid var(--gold);">
+          <div style="font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:10px;">Faire du basketball un vecteur d'histoire</div>
+          <div style="font-size:13px;color:var(--grey-light);line-height:1.7;">Des storylines construites autour des tournois, des rivalités sportives, des paris, des blessures, des tensions sur le terrain. Le sport comme moteur narratif, pas comme simple décor.</div>
+        </div>
+        <div style="padding:28px;background:var(--card-bg);border:1px solid rgba(255,255,255,0.06);border-radius:10px;border-left:4px solid #4CAF50;">
+          <div style="font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:10px;">Écrire quelque chose qui dure</div>
+          <div style="font-size:13px;color:var(--grey-light);line-height:1.7;">Pas deux semaines de visibilité puis le néant. Des arcs longs, des défaites absorbées, des rebonds construits. La qualité d'un groupe se mesure à ce qui reste quand les galères arrivent.</div>
+        </div>
+      </div>
+      <div style="padding:48px;background:var(--card-bg);border:1px solid rgba(232,80,10,0.2);border-radius:12px;text-align:center;">
+        <div style="font-size:80px;margin-bottom:24px;">🏀</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:3px;color:var(--white);margin-bottom:16px;line-height:1;">PLUS QU'UN GROUPE.<br><span style="color:var(--orange);">UNE HISTOIRE.</span></div>
+        <div style="font-size:14px;color:var(--grey-light);line-height:1.8;">Les PSH ne cherchent pas la couronne. Ils cherchent à exister pleinement, à laisser une empreinte dans le hood que même leurs ennemis finiront par respecter.</div>
+        <div style="margin-top:28px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.06);font-size:12px;color:var(--grey);letter-spacing:2px;text-transform:uppercase;">ParkSide Hood · South Side</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FACETTES -->
+<section id="facettes" style="max-width:none;padding:100px 40px;">
+  <div class="fac-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">Les deux visages</div>
+    <h2 class="section-title glitch" data-text="FACETTES">FACETTES</h2>
+    <p class="section-intro">Les PSH vivent entre deux mondes. On assume les deux sans s'en excuser.</p>
+    <div class="facettes-layout">
+      <div class="facette-block">
+        <div class="facette-header legal">
+          <div class="facette-header-icon">🏛️</div>
+          <div><div class="facette-header-title">Face Légale</div><div class="facette-header-sub">Ce qu'on montre</div></div>
+        </div>
+        <div class="facette-items">
+          <div class="facette-item legal"><div class="facette-item-dot"></div><div><div class="facette-item-title">LTD ParkSide</div><div class="facette-item-text">La supérette du hood. Tenue propre, service continu, passage constant. Premier contact entre le ParkSide et le reste du monde.</div></div></div>
+          <div class="facette-item legal"><div class="facette-item-dot"></div><div><div class="facette-item-title">Fade & Fresh Barbershop</div><div class="facette-item-text">Le salon d'Isaiah Brooks. Lieu social majeur, source de revenus légaux, réseau d'écoute permanent sur ce qui se passe dans le secteur.</div></div></div>
+          <div class="facette-item legal"><div class="facette-item-dot"></div><div><div class="facette-item-title">ParkSide Foundation</div><div class="facette-item-text">Cours, ateliers, intervenants. La salle polyvalente comme espace éducatif et social. Le projet de fond qui ancre les PSH dans la vie du hood.</div></div></div>
+          <div class="facette-item legal"><div class="facette-item-dot"></div><div><div class="facette-item-title">Tournois et Hood Days</div><div class="facette-item-text">Événements sportifs et rassemblements de hood. Le basketball et la fête comme outils de rayonnement et de cohésion.</div></div></div>
+          <div class="facette-item legal"><div class="facette-item-dot"></div><div><div class="facette-item-title">Liens avec l'église</div><div class="facette-item-text">Présence aux offices et aux cérémonies du hood. La foi comme ancrage collectif, pas comme communication.</div></div></div>
+        </div>
+      </div>
+      <div class="facette-block">
+        <div class="facette-header illegal">
+          <div class="facette-header-icon">🌑</div>
+          <div><div class="facette-header-title">Face Illégale</div><div class="facette-header-sub">Ce qu'on garde dans l'ombre</div></div>
+        </div>
+        <div class="facette-items">
+          <div class="facette-item illegal"><div class="facette-item-dot"></div><div><div class="facette-item-title">Distribution et deal</div><div class="facette-item-text">Réseau de distribution discret centré sur le hood. Points mobiles, rotation des spots, couverture logistique via le LTD.</div></div></div>
+          <div class="facette-item illegal"><div class="facette-item-dot"></div><div><div class="facette-item-title">Street Pound</div><div class="facette-item-text">Vols de véhicules, mise en ligne sur les réseaux du hood, négociation de restitution contre compensation financière. Organisation rodée, réseau solide.</div></div></div>
+          <div class="facette-item illegal"><div class="facette-item-dot"></div><div><div class="facette-item-title">Protection du territoire</div><div class="facette-item-text">Toute menace sur le ParkSide Hood est traitée. Avertissement, rixe, escalade graduée. Le hood est leur responsabilité.</div></div></div>
+          <div class="facette-item illegal"><div class="facette-item-dot"></div><div><div class="facette-item-title">Jeux clandestins</div><div class="facette-item-text">Jeux de dés, jeux de cartes, paris sur les matchs. Une économie parallèle discrète qui crée des dettes utiles et attire des gens de tout horizon.</div></div></div>
+          <div class="facette-item illegal"><div class="facette-item-dot"></div><div><div class="facette-item-title">Renseignement de rue</div><div class="facette-item-text">Le Barbershop, le LTD et le terrain comme points d'écoute permanents. Les PSH savent ce qui se passe dans le secteur. Cette information se monnaie.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- MEMBRES -->
+<section id="membres">
+  <div class="section-label">La famille</div>
+  <h2 class="section-title glitch" data-text="MEMBRES">MEMBRES</h2>
+  <p class="section-intro">Huit personnages. Huit histoires. Chacun irremplaçable dans l'équilibre des PSH. Cliquez sur un membre pour son dossier complet.</p>
+  <div class="membres-grid">
+
+    <div class="membre-card lead" onclick="openModal('modal-jamal')">
+      <div class="membre-header">
+        <div class="membre-initials-badge">JK</div>
+        <div class="membre-header-info"><div class="membre-role">LEAD</div></div>
+      </div>
+      <div class="membre-info">
+        <div class="membre-name">Jamal Kunta</div>
+        <div class="membre-age">21 ans</div>
+        <div class="membre-desc">Le fondateur. Il voit le hood comme son oeuvre à construire. Parle peu, agit beaucoup. Sa seule règle : on ne quitte pas le ParkSide.</div>
+        <div class="membre-tags"><span class="membre-tag">Meneur</span><span class="membre-tag">Basketteur</span><span class="membre-tag">Stratège</span></div>
+      </div>
+    </div>
+
+    <div class="membre-card" onclick="openModal('modal-marcus')">
+      <div class="membre-header">
+        <div class="membre-initials-badge">MW</div>
+        <div class="membre-header-info"><div class="membre-role">CO-LEAD</div></div>
+      </div>
+      <div class="membre-info">
+        <div class="membre-name">Marcus Webb</div>
+        <div class="membre-age">22 ans</div>
+        <div class="membre-desc">Le bras droit. Là où Jamal pense loin, Marcus gère maintenant. Il prend les décisions que personne d'autre ne veut prendre.</div>
+        <div class="membre-tags"><span class="membre-tag">Pragmatique</span><span class="membre-tag">Loyal</span><span class="membre-tag">Froid</span></div>
+      </div>
+    </div>
+
+    <div class="membre-card" onclick="openModal('modal-darius')">
+      <div class="membre-header">
+        <div class="membre-initials-badge">DR</div>
+        <div class="membre-header-info"><div class="membre-role">COMMERCE</div></div>
+      </div>
+      <div class="membre-info">
+        <div class="membre-name">Darius Reeves</div>
+        <div class="membre-age">20 ans</div>
+        <div class="membre-desc">Le gérant du LTD. Sourire commercial en façade, comptable rigide en interne. Son commerce a ses propres règles et il ne tolère pas qu'on les enfreigne.</div>
+        <div class="membre-tags"><span class="membre-tag">Commerce</span><span class="membre-tag">Finance</span><span class="membre-tag">Discret</span></div>
+      </div>
+    </div>
+
+    <div class="membre-card" onclick="openModal('modal-elijah')">
+      <div class="membre-header">
+        <div class="membre-initials-badge">EJ</div>
+        <div class="membre-header-info"><div class="membre-role">SÉCURITÉ</div></div>
+      </div>
+      <div class="membre-info">
+        <div class="membre-name">Elijah Johnson</div>
+        <div class="membre-age">22 ans</div>
+        <div class="membre-desc">Le muscle et la mémoire. Il n'oublie rien, ne pardonne pas deux fois. Sa simple présence règle 80% des situations avant qu'elles ne dégénèrent.</div>
+        <div class="membre-tags"><span class="membre-tag">Combattant</span><span class="membre-tag">Protecteur</span><span class="membre-tag">Code</span></div>
+      </div>
+    </div>
+
+    <div class="membre-card" onclick="openModal('modal-isaiah')">
+      <div class="membre-header">
+        <div class="membre-initials-badge">IB</div>
+        <div class="membre-header-info"><div class="membre-role">BARBIER</div></div>
+      </div>
+      <div class="membre-info">
+        <div class="membre-name">Isaiah Brooks</div>
+        <div class="membre-age">20 ans</div>
+        <div class="membre-desc">Ses mains coupent et ses oreilles collectent. Dans un salon de coiffure, tout le monde finit par parler. Isaiah le sait mieux que personne.</div>
+        <div class="membre-tags"><span class="membre-tag">Réseau</span><span class="membre-tag">Info</span><span class="membre-tag">Artiste</span></div>
+      </div>
+    </div>
+
+    <div class="membre-card" onclick="openModal('modal-nathaniel')">
+      <div class="membre-header">
+        <div class="membre-initials-badge">NC</div>
+        <div class="membre-header-info"><div class="membre-role">FOUNDATION</div></div>
+      </div>
+      <div class="membre-info">
+        <div class="membre-name">Nathaniel Cole</div>
+        <div class="membre-age">21 ans</div>
+        <div class="membre-desc">Le plus idéaliste du groupe. Il croit sincèrement en la ParkSide Foundation. Son désaccord avec les méthodes illégales est une tension permanente et fertile.</div>
+        <div class="membre-tags"><span class="membre-tag">Foi</span><span class="membre-tag">Éducateur</span><span class="membre-tag">Tension</span></div>
+      </div>
+    </div>
+
+    <div class="membre-card" onclick="openModal('modal-devonte')">
+      <div class="membre-header">
+        <div class="membre-initials-badge">DW</div>
+        <div class="membre-header-info"><div class="membre-role">LOGISTIQUE</div></div>
+      </div>
+      <div class="membre-info">
+        <div class="membre-name">De'Vonte Williams</div>
+        <div class="membre-age">19 ans</div>
+        <div class="membre-desc">Le plus jeune. Il conduit n'importe quoi n'importe où, ne pose pas de questions. Ce calme cache une ambition que personne n'a encore vraiment vue.</div>
+        <div class="membre-tags"><span class="membre-tag">Mobile</span><span class="membre-tag">Ambitieux</span><span class="membre-tag">Silencieux</span></div>
+      </div>
+    </div>
+
+    <div class="membre-card" onclick="openModal('modal-malik')">
+      <div class="membre-header">
+        <div class="membre-initials-badge">MT</div>
+        <div class="membre-header-info"><div class="membre-role">OPÉRATIONS</div></div>
+      </div>
+      <div class="membre-info">
+        <div class="membre-name">Malik Turner</div>
+        <div class="membre-age">20 ans</div>
+        <div class="membre-desc">Venu d'ailleurs, arrivé avec des connexions et un passé qu'il n'explique pas. Efficace, discret, froid. Elijah ne lui fait pas encore entièrement confiance.</div>
+        <div class="membre-tags"><span class="membre-tag">Rue</span><span class="membre-tag">Connexions</span><span class="membre-tag">Mystère</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODALS -->
+<div class="membre-modal-overlay" id="modal-jamal" onclick="closeModalOut(event,'modal-jamal')">
+  <div class="membre-modal">
+    <button class="modal-close" onclick="closeModal('modal-jamal')">✕</button>
+    <div class="modal-header">
+      <div class="modal-role">Lead · Fondateur · PSH</div>
+      <div class="modal-name">Jamal Kunta</div>
+      <div class="modal-age">21 ans · ParkSide Hood</div>
+    </div>
+    <div class="modal-section-title">Background</div>
+    <div class="modal-text">
+      <p>Jamal a grandi dans le hood, élevé par sa grand-mère après que son père ait disparu quand il avait six ans et que sa mère soit tombée dans l'addiction quelques années plus tard. Il ne les cherche plus. Sa grand-mère lui a tout appris : tenir la maison, respecter la parole donnée, et ne jamais partir quand ça devient difficile. Cette dernière leçon, il l'a gravée plus profond que les autres.</p>
+      <p>À quinze ans, il était déjà le meilleur joueur du Park Court. Un coach d'un lycée du nord de la ville a fait le déplacement pour le voir jouer et lui a proposé une bourse. Il a refusé sans hésitation, ce qui a laissé les gens du hood partagés entre l'admiration et l'incompréhension. Pour Jamal, partir aurait signifié abandonner. Et Jamal n'abandonne pas. Deux ans plus tard, le coach est revenu avec une offre encore plus sérieuse. La réponse a été la même.</p>
+      <p>Il a dix-neuf ans quand l'incident fondateur des PSH se produit sur le terrain. C'est lui qui fait face, calme, sans élever la voix. Les autres se sont coordonnés autour de lui sans qu'il ait rien demandé. Ce moment-là l'a convaincu que la famille était déjà là, qu'il ne restait plus qu'à lui donner un nom et une direction.</p>
+    </div>
+    <div class="modal-section-title">Personnalité</div>
+    <div class="modal-text">
+      <p>Calme, observateur, rarement le premier à parler dans une pièce. Mais quand il parle, tout le monde écoute. Son charisme ne se montre pas, il se ressent. Jamal est stratège par nature et croyant par construction. La foi n'est pas une performance pour lui, c'est une structure. Il va à l'église le dimanche même quand la semaine a été sombre. Il pense que les deux peuvent coexister. Cette contradiction le ronge, et c'est justement ce qui le rend humain.</p>
+    </div>
+    <div class="modal-section-title">Objectifs</div>
+    <div class="modal-objectives">
+      <div class="modal-obj"><div class="modal-obj-tier ct">Court terme</div><div class="modal-obj-text">Retrouver un contact avec sa mère, dont il a perdu la trace depuis deux ans. Pas pour réparer quoi que ce soit. Juste pour savoir si elle est encore en vie.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier mt">Moyen terme</div><div class="modal-obj-text">Organiser un Hood Day assez grand pour que des médias locaux ou des figures extérieures au hood y assistent. Que le ParkSide existe sur une carte que personne ne regardait.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier lt">Long terme</div><div class="modal-obj-text">Nommer officiellement la salle de la Foundation au nom de sa grand-mère, décédée il y a quelques années. Un acte privé, jamais annoncé, que les autres membres découvriront par eux-mêmes.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="membre-modal-overlay" id="modal-marcus" onclick="closeModalOut(event,'modal-marcus')">
+  <div class="membre-modal">
+    <button class="modal-close" onclick="closeModal('modal-marcus')">✕</button>
+    <div class="modal-header">
+      <div class="modal-role">Co-Lead · Bras droit</div>
+      <div class="modal-name">Marcus Webb</div>
+      <div class="modal-age">22 ans · ParkSide Hood</div>
+    </div>
+    <div class="modal-section-title">Background</div>
+    <div class="modal-text">
+      <p>Marcus a grandi dans une famille nombreuse où son père était présent mais épuisé, et sa mère tenait tout à bout de bras avec ce qu'elle avait. Il est l'aîné de cinq enfants et a appris très tôt que personne ne viendrait régler les problèmes à sa place. Cette conviction l'a rendu autonome et parfois brutal dans ses décisions.</p>
+      <p>Ses quatre bagarres avec Jamal se sont étalées sur deux ans. La première était une histoire de terrain, une dispute banale de hood. La deuxième, une question d'orgueil froissé. La troisième, plus sérieuse, a laissé une cicatrice au-dessus de l'arcade de Marcus qu'il porte encore. La quatrième fois, ils ont défendu le même gamin ensemble contre trois mecs d'un autre bloc, et quelque chose s'est réglé entre eux sans qu'un seul mot soit prononcé.</p>
+      <p>Sa détention provisoire à dix-neuf ans a duré huit mois pour une affaire d'agression aggravée. Il est sorti sans avoir rien dit sur personne, ce qui lui a valu un respect que beaucoup de gens ne construisent pas en une vie. À sa sortie, il avait des contacts, une réputation et une clarity sur ce qu'il voulait faire et ce qu'il ne ferait plus jamais.</p>
+    </div>
+    <div class="modal-section-title">Personnalité</div>
+    <div class="modal-text">
+      <p>Marcus est la réponse aux questions que Jamal n'a pas envie de poser. Il prend les décisions difficiles sans attendre l'approbation. Sa loyauté est absolue mais pas aveugle. Il n'hésiterait pas à dire à Jamal qu'il a tort, en privé, avec toute la directivité nécessaire. En dehors de ça, Marcus ne discute pas les décisions du lead en public. Ce mélange de franchise interne et de solidarité externe est ce qui fait de lui un bras droit fiable.</p>
+    </div>
+    <div class="modal-section-title">Objectifs</div>
+    <div class="modal-objectives">
+      <div class="modal-obj"><div class="modal-obj-tier ct">Court terme</div><div class="modal-obj-text">Identifier qui dans le hood extérieur fait circuler des rumeurs sur les PSH. Trouver la source avant que ça crée un problème et y mettre fin discrètement.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier mt">Moyen terme</div><div class="modal-obj-text">Envoyer de l'argent anonymement à sa mère chaque mois sans qu'elle sache que c'est lui. Elle ne l'accepterait pas si elle savait d'où ça vient.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier lt">Long terme</div><div class="modal-obj-text">Sortir un de ses frères cadets du hood avant qu'il tombe dans la même trajectoire que lui. Payer ses études ou trouver un apprentissage. Faire en sorte qu'il parte sans lui dire pourquoi il insiste autant.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="membre-modal-overlay" id="modal-darius" onclick="closeModalOut(event,'modal-darius')">
+  <div class="membre-modal">
+    <button class="modal-close" onclick="closeModal('modal-darius')">✕</button>
+    <div class="modal-header">
+      <div class="modal-role">Commerce · Gérant LTD</div>
+      <div class="modal-name">Darius Reeves</div>
+      <div class="modal-age">20 ans · ParkSide Hood</div>
+    </div>
+    <div class="modal-section-title">Background</div>
+    <div class="modal-text">
+      <p>Le père de Darius tenait une épicerie de hood depuis des années, une de ces boutiques qui sent la poussière et les fruits trop mûrs, avec un comptoir en formica et une caisse qui coince à froid. Darius y passait ses après-midis après l'école, à aider, à observer, à comprendre comment les gens dépensent leur argent et pourquoi. À quinze ans, il tenait les comptes mieux que son père.</p>
+      <p>La boutique a fermé un mercredi matin de décembre. Une dette contractée auprès du mauvais créancier, un arrangement qui avait mal tourné, et le père de Darius qui n'a pas su dire non quand il aurait fallu. Darius a vu son père rapetisser ce jour-là. Il a décidé que ça n'arriverait jamais à quelque chose qu'il posséderait. Depuis, il ne signe rien sans avoir lu deux fois. Il ne fait confiance à personne sur les chiffres. Et il a des règles dans son espace que personne n'est autorisé à enfreindre.</p>
+      <p>Quand Jamal lui a proposé le LTD, Darius a dit oui en trois secondes. Puis il a sorti une liste de conditions de sa poche, comme s'il attendait cette conversation depuis des mois. Jamal a accepté tout. Darius a signé un bail qui lui donnait plus de pouvoir sur ce local que n'importe quel membre des PSH ne l'avait prévu.</p>
+    </div>
+    <div class="modal-section-title">Personnalité</div>
+    <div class="modal-text">
+      <p>Commercial, souriant, toujours à l'aise avec les clients. Un visage public que les gens apprécient. En interne, c'est un comptable rigide qui tient les bilans à la centaine près et qui n'accepte pas les pertes injustifiées. Il a une mémoire quasi photographique pour les chiffres et une tolérance zéro pour le désordre financier.</p>
+    </div>
+    <div class="modal-section-title">Objectifs</div>
+    <div class="modal-objectives">
+      <div class="modal-obj"><div class="modal-obj-tier ct">Court terme</div><div class="modal-obj-text">Racheter symboliquement le local de l'ancienne épicerie de son père, aujourd'hui vide, même juste pour poser un cadenas dessus. Il a besoin de reprendre quelque chose que sa famille a perdu.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier mt">Moyen terme</div><div class="modal-obj-text">Identifier quel créancier a ruiné son père et comprendre s'il est encore actif dans le hood. Pas encore sûr de ce qu'il fera de cette information, mais il veut l'avoir.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier lt">Long terme</div><div class="modal-obj-text">Ouvrir un second commerce à son nom propre, indépendant des PSH. Un projet personnel qu'il veut construire sans que le groupe en soit propriétaire. La preuve qu'il peut réussir seul.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="membre-modal-overlay" id="modal-elijah" onclick="closeModalOut(event,'modal-elijah')">
+  <div class="membre-modal">
+    <button class="modal-close" onclick="closeModal('modal-elijah')">✕</button>
+    <div class="modal-header">
+      <div class="modal-role">Sécurité · Soldat</div>
+      <div class="modal-name">Elijah Johnson</div>
+      <div class="modal-age">22 ans · ParkSide Hood</div>
+    </div>
+    <div class="modal-section-title">Background</div>
+    <div class="modal-text">
+      <p>Le frère d'Elijah s'appelait Calvin. Il avait vingt et un ans quand il s'est fait tirer dessus un samedi soir en septembre, dans un conflit qui ne le concernait même pas directement. Il se trouvait au mauvais endroit, avec les mauvaises personnes, et une balle perdue a décidé pour lui. Elijah avait dix-sept ans. Il n'a pas pleuré aux funérailles. Tout le monde l'a remarqué.</p>
+      <p>Les deux années qui ont suivi, il a construit quelque chose en lui que personne ne peut vraiment nommer. Pas de la rage, quelque chose de plus froid. Il a commencé à s'entraîner, à s'imposer une rigueur physique et mentale dont l'objectif n'a jamais été très clair pour les gens autour de lui. Certains pensaient qu'il se préparait à aller chercher le responsable. D'autres pensaient qu'il cherchait juste à occuper le vide.</p>
+      <p>À dix-neuf ans, sa réputation dans le hood était telle que des mecs deux fois plus âgés lui cédaient le passage sur le trottoir. Pas par peur irrationnelle. Par reconnaissance instinctive que certaines personnes ont quelque chose dans le regard qui indique qu'elles ont déjà traversé des choses qu'on ne veut pas provoquer.</p>
+    </div>
+    <div class="modal-section-title">Personnalité</div>
+    <div class="modal-text">
+      <p>Peu bavard, regard pesant, économe en gestes comme en mots. Il peut rester assis en silence pendant deux heures lors d'une réunion et retenir tout ce qui a été dit. Il a un code d'honneur que personne n'a jamais réellement écrit mais que tout le monde autour de lui a fini par comprendre : pas de femmes, pas d'enfants, pas de personnes âgées. Ce code l'a déjà mis en opposition directe avec des ordres. Il n'a pas cédé.</p>
+    </div>
+    <div class="modal-section-title">Objectifs</div>
+    <div class="modal-objectives">
+      <div class="modal-obj"><div class="modal-obj-tier ct">Court terme</div><div class="modal-obj-text">Retrouver le nom du tireur de la nuit de la mort de Calvin. Il sait que quelqu'un dans le hood le sait. Il attend que la confiance se construise suffisamment pour que ça remonte.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier mt">Moyen terme</div><div class="modal-obj-text">Commencer à prendre soin de la mère de Calvin et la sienne, qui vivent ensemble depuis les funérailles. Livraisons régulières, factures réglées discrètement. Aucune explication donnée.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier lt">Long terme</div><div class="modal-obj-text">Se retrouver face à la personne responsable de la mort de Calvin et décider, à ce moment précis, si son code lui permet de faire ce qu'il a imaginé pendant six ans. Cette décision n'est pas encore prise.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="membre-modal-overlay" id="modal-isaiah" onclick="closeModalOut(event,'modal-isaiah')">
+  <div class="membre-modal">
+    <button class="modal-close" onclick="closeModal('modal-isaiah')">✕</button>
+    <div class="modal-header">
+      <div class="modal-role">Barbier · Renseignement</div>
+      <div class="modal-name">Isaiah Brooks</div>
+      <div class="modal-age">20 ans · ParkSide Hood</div>
+    </div>
+    <div class="modal-section-title">Background</div>
+    <div class="modal-text">
+      <p>Isaiah a grandi en regardant son oncle Deon travailler. Deon tenait un salon de coiffure dans un autre hood, un endroit chaleureux et bruyant où tout le monde se retrouvait. Isaiah passait ses étés là, à balayer les cheveux, à regarder les conversations se dérouler, à apprendre que la coupe n'était que le prétexte. Ce qui se passait dans ce salon, c'était de la gestion humaine. Deon savait quand forcer la discussion et quand laisser le silence s'installer. Isaiah a tout absorbé.</p>
+      <p>À dix-sept ans, il coupait déjà les cheveux des gars du hood dans sa chambre, avec une chaise de cuisine retournée et un miroir posé en appui contre le mur. Il s'est constitué une clientèle avant même d'avoir de vrais outils. Ce qu'il avait, c'était le don de mettre les gens à l'aise assez vite pour qu'ils parlent sans y penser.</p>
+      <p>Son oncle Deon a fermé son salon suite à une affaire compliquée avec un propriétaire qui voulait récupérer le local. Isaiah a vu son modèle perdre quelque chose qu'il avait construit pendant des années. Ça l'a décidé à ne jamais dépendre d'un seul espace. Quand Jamal a dit oui au Fade & Fresh, Isaiah avait déjà la liste de ses fournisseurs, le plan du local et ses tarifs.</p>
+    </div>
+    <div class="modal-section-title">Personnalité</div>
+    <div class="modal-text">
+      <p>Chaleureux, à l'aise dans toutes les conversations, capable de parler de n'importe quoi avec n'importe qui. C'est une performance constante qu'il mène avec une facilité déconcertante. En privé, Isaiah est plus fragile qu'il n'y paraît. Il souffre d'une anxiété sociale qui disparaît mystérieusement dès qu'il a des ciseaux en main. Le salon est son espace de sécurité autant que son terrain de travail.</p>
+    </div>
+    <div class="modal-section-title">Objectifs</div>
+    <div class="modal-objectives">
+      <div class="modal-obj"><div class="modal-obj-tier ct">Court terme</div><div class="modal-obj-text">Faire venir dans le salon un mec d'un groupe rival ou d'un hood tendu, juste pour la coupe. Établir que le Fade & Fresh est une zone neutre et que même les opps peuvent y poser les pieds sans problème.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier mt">Moyen terme</div><div class="modal-obj-text">Retrouver son oncle Deon, dont il a perdu le contact après la fermeture du salon. Isaiah soupçonne qu'il a des problèmes plus sérieux qu'une histoire de local. Il veut savoir et il veut aider.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier lt">Long terme</div><div class="modal-obj-text">Ouvrir un second Fade & Fresh dans un autre secteur et en confier la gestion à quelqu'un de confiance. Poser les bases d'une vraie chaîne indépendante. Sans demander la permission à qui que ce soit.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="membre-modal-overlay" id="modal-nathaniel" onclick="closeModalOut(event,'modal-nathaniel')">
+  <div class="membre-modal">
+    <button class="modal-close" onclick="closeModal('modal-nathaniel')">✕</button>
+    <div class="modal-header">
+      <div class="modal-role">ParkSide Foundation · Foi</div>
+      <div class="modal-name">Nathaniel Cole</div>
+      <div class="modal-age">21 ans · ParkSide Hood</div>
+    </div>
+    <div class="modal-section-title">Background</div>
+    <div class="modal-text">
+      <p>Le père de Nathaniel est diacre dans l'église du hood depuis vingt ans. Un homme droit, respecté, qui a toujours cru que la foi pouvait tenir une communauté ensemble. Nathaniel a grandi avec cet exemple, mais aussi avec la réalité du hood autour de lui. À douze ans, il savait faire la différence entre un deal et un échange normal en regardant les mains des gens. À quinze ans, il connaissait par leur prénom la moitié des gars qui gravitaient autour des blocs.</p>
+      <p>Il a refusé de choisir un camp. Cette position l'a rendu inclassable et parfois incompris des deux côtés. Ceux de l'église pensaient qu'il se perdrait. Ceux de la rue pensaient qu'il ne ferait jamais vraiment partie d'eux. Nathaniel a appris à vivre dans cet entre-deux sans en souffrir autant que les gens autour de lui le supposaient.</p>
+      <p>Son idée pour la Foundation est née d'une conversation avec un ancien du hood qui avait réussi à sortir et qui était revenu pour voir comment les choses avaient changé. Elles n'avaient pas changé. Cet homme avait dit une phrase que Nathaniel n'a jamais oubliée : "Le problème c'est pas les jeunes. C'est que personne leur a jamais montré qu'il y avait un mur à franchir et pas juste un mur à peindre." La Foundation, c'est la réponse à cette phrase.</p>
+    </div>
+    <div class="modal-section-title">Personnalité</div>
+    <div class="modal-text">
+      <p>Direct, moral, parfois naïf dans ses attentes mais jamais stupide dans ses analyses. Sa présence dans les PSH force le groupe à se justifier à lui-même. Il dit ce qu'il pense, en réunion, à voix haute, sans se cacher derrière des demi-mots. Sa foi est réelle. Son idéalisme aussi. Il fait parfois des choses qui vont à l'encontre de ses propres valeurs parce qu'il est avec les PSH. Et ça se voit sur son visage.</p>
+    </div>
+    <div class="modal-section-title">Objectifs</div>
+    <div class="modal-objectives">
+      <div class="modal-obj"><div class="modal-obj-tier ct">Court terme</div><div class="modal-obj-text">Convaincre son père de participer à une séance de la Foundation sans lui dire que les PSH sont derrière le projet. Cette conversation avec son père est la plus difficile qu'il devra avoir.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier mt">Moyen terme</div><div class="modal-obj-text">Trouver et faire venir l'homme dont la phrase a inspiré la Foundation. Le faire parler devant un groupe de jeunes du hood. Fermer la boucle de ce qui a tout démarré.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier lt">Long terme</div><div class="modal-obj-text">Être présent le jour où Jamal ou Marcus prend une décision illégale qu'il ne peut pas accepter silencieusement. Choisir à ce moment si son désaccord a plus de valeur que sa place dans le groupe.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="membre-modal-overlay" id="modal-devonte" onclick="closeModalOut(event,'modal-devonte')">
+  <div class="membre-modal">
+    <button class="modal-close" onclick="closeModal('modal-devonte')">✕</button>
+    <div class="modal-header">
+      <div class="modal-role">Logistique · Chauffeur</div>
+      <div class="modal-name">De'Vonte Williams</div>
+      <div class="modal-age">19 ans · ParkSide Hood</div>
+    </div>
+    <div class="modal-section-title">Background</div>
+    <div class="modal-text">
+      <p>De'Vonte a passé son enfance dans le hood avec une mère qui travaillait des horaires impossibles et un beau-père qui n'était là qu'à moitié, physiquement et mentalement. Ce qu'il a eu en abondance, c'est du temps libre et un hood à explorer. À quatorze ans, il connaissait chaque rue, chaque raccourci, chaque sortie. À seize ans, il avait conduit pour la première fois une voiture volée juste pour voir s'il pouvait. Il s'était révélé naturellement doué.</p>
+      <p>L'épisode avec Marcus s'est produit un soir où De'Vonte roulait sans raison précise. Il a vu la situation se dégrader depuis sa fenêtre, a évalué en deux secondes, et a agi. Il n'a pas réfléchi. Après coup, il n'a pas trop su comment expliquer pourquoi il avait aidé un inconnu. Marcus ne lui a jamais demandé non plus.</p>
+      <p>Depuis son intégration aux PSH, De'Vonte stocke des informations comme d'autres stockent de l'argent. Il note mentalement les dynamiques, les hiérarchies réelles derrière les officielles, qui décide vraiment quand Jamal n'est pas là. Il n'utilise pas encore ce savoir. Il attend le bon moment.</p>
+    </div>
+    <div class="modal-section-title">Personnalité</div>
+    <div class="modal-text">
+      <p>Calme, curieux, absorbant. Il paraît moins mature qu'il ne l'est réellement. Derrière l'image du gamin qu'on envoie conduire, De'Vonte construit son propre plan. Il veut monter dans la structure des PSH, mais à sa façon : en rendant service jusqu'à ce qu'on ne puisse plus se passer de lui. Son ambition est dévorante et totalement silencieuse.</p>
+    </div>
+    <div class="modal-section-title">Objectifs</div>
+    <div class="modal-objectives">
+      <div class="modal-obj"><div class="modal-obj-tier ct">Court terme</div><div class="modal-obj-text">Obtenir les clés d'un véhicule de réserve des PSH sans avoir à le demander explicitement. Un signe que la confiance est là, même tacite.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier mt">Moyen terme</div><div class="modal-obj-text">Reprendre contact avec son beau-père, dont il est sans nouvelles depuis deux ans, pour une raison précise : récupérer quelque chose qui lui appartient et qui est resté dans cette maison.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier lt">Long terme</div><div class="modal-obj-text">Être présent lors d'une décision importante des PSH sans y avoir été convié et voir si Jamal lui fait une place ou lui demande de sortir. Cette réponse lui dira tout sur ce qu'il représente vraiment pour le groupe.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="membre-modal-overlay" id="modal-malik" onclick="closeModalOut(event,'modal-malik')">
+  <div class="membre-modal">
+    <button class="modal-close" onclick="closeModal('modal-malik')">✕</button>
+    <div class="modal-header">
+      <div class="modal-role">Opérations · Street</div>
+      <div class="modal-name">Malik Turner</div>
+      <div class="modal-age">20 ans · Arrivant</div>
+    </div>
+    <div class="modal-section-title">Background</div>
+    <div class="modal-text">
+      <p>Malik vient d'un hood à l'est de la ville où il a grandi dans une structure bien définie, avec des règles, une hiérarchie et des gens qui savaient ce qu'ils faisaient. Il a appris la rue dans ce cadre-là : proprement, méthodiquement, sans approximation. Pendant trois ans il a géré des points de deal avec une précision que ses supérieurs avaient remarquée.</p>
+      <p>Le conflit qui l'a forcé à partir est lié à un accord qu'on lui a demandé d'exécuter et qu'il a refusé. Pas parce qu'il était dangereux. Parce qu'il ciblait quelqu'un qu'il ne pouvait pas toucher selon ses propres règles. Cette décision lui a coûté sa place, ses connexions locales et la sécurité d'un groupe qui le connaissait. Il est parti avec les contacts qu'il avait construits personnellement et rien d'autre.</p>
+      <p>Son arrivée dans le ParkSide Hood n'était pas planifiée. Il cherchait juste un endroit suffisamment loin de son ancien secteur pour avoir le temps de voir venir. Marcus l'a abordé après l'avoir observé pendant quelques jours. Malik a dit oui parce que les PSH ressemblaient à quelque chose de structuré. Il déteste l'improvisation.</p>
+    </div>
+    <div class="modal-section-title">Personnalité</div>
+    <div class="modal-text">
+      <p>Efficace, professionnel, émotionnellement détaché des opérations. Malik ne fait pas de sentiment sur le travail. Mais il a des limites fermes qu'il n'explique jamais : il a refusé plusieurs cibles sans justification. Ses principes sont opaques mais réels. Ce mystère est à la fois son plus grand atout et sa plus grande faiblesse dans un groupe qui valorise la transparence interne.</p>
+    </div>
+    <div class="modal-section-title">Objectifs</div>
+    <div class="modal-objectives">
+      <div class="modal-obj"><div class="modal-obj-tier ct">Court terme</div><div class="modal-obj-text">Savoir si quelqu'un de son ancien groupe sait où il est. La paranoïa est gérable mais elle consomme de l'énergie. Il veut une réponse pour passer à autre chose.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier mt">Moyen terme</div><div class="modal-obj-text">Révéler à Elijah la raison réelle de son départ de son ancien hood : il a refusé de toucher à une femme. Voir si cette information change quelque chose dans le regard d'Elijah. C'est le seul moyen qu'il a trouvé pour forcer la confiance.</div></div>
+      <div class="modal-obj"><div class="modal-obj-tier lt">Long terme</div><div class="modal-obj-text">Retourner dans son ancien hood une fois, seul, pour récupérer une chose précise qu'il a laissée là-bas. Il ne le dira à personne avant de partir. Ce que c'est, personne ne le saura jusqu'à ce qu'il revienne.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- LEXIQUE -->
+<section id="lexique" style="background:var(--dark);max-width:none;padding:100px 40px;">
+  <div class="lex-inner" style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">Le parler du hood</div>
+    <h2 class="section-title glitch" data-text="LEXIQUE">LEXIQUE</h2>
+    <p class="section-intro">Les mots qu'on utilise au quotidien. Du vrai parler de hood, rien d'inventé.</p>
+    <div class="lexique-grid">
+
+      <div class="lexique-item reveal">
+        <div class="lexique-term">On Sight</div>
+        <div class="lexique-def">Attaquer ou régler un problème dès qu'on croise quelqu'un, sans hésitation, sans prévenir. "Il est on sight" signifie que la prochaine rencontre sera une confrontation.</div>
+      </div>
+      <div class="lexique-item reveal reveal-delay-1">
+        <div class="lexique-term">Slide</div>
+        <div class="lexique-def">Partir en opération dans le hood d'un ennemi pour y régler quelque chose. Souvent utilisé pour des représailles ou une démonstration de force.</div>
+      </div>
+      <div class="lexique-item reveal reveal-delay-2">
+        <div class="lexique-term">Plug</div>
+        <div class="lexique-def">La source, le fournisseur, la connexion qui permet d'avoir accès à quelque chose - drogue, armes, informations. Avoir un bon plug c'est une position de force.</div>
+      </div>
+
+      <div class="lexique-item reveal">
+        <div class="lexique-term">Bread</div>
+        <div class="lexique-def">L'argent. "Get the bread" c'est aller chercher de l'argent, faire des opérations rentables. "Bread winner" désigne celui qui ramène le plus dans le groupe.</div>
+      </div>
+      <div class="lexique-item reveal reveal-delay-1">
+        <div class="lexique-term">Fye / Fire</div>
+        <div class="lexique-def">Quelque chose d'excellent, de haut niveau. Utilisé pour qualifier un produit, une exécution, une tenue, un mouvement bien fait. "C'est fye" vaut mieux qu'un long compliment.</div>
+      </div>
+      <div class="lexique-item reveal reveal-delay-2">
+        <div class="lexique-term">No Cap</div>
+        <div class="lexique-def">Sans mentir, sérieusement. Ajouté en fin de phrase pour certifier que ce qui vient d'être dit est vrai. L'équivalent de "je te jure" dans le parler de hood.</div>
+      </div>
+
+      <div class="lexique-item reveal">
+        <div class="lexique-term">Draco</div>
+        <div class="lexique-def">Désigne une arme automatique compacte, type pistolet mitrailleur. Utilisé pour parler d'armement lourd sans nommer les choses explicitement.</div>
+      </div>
+      <div class="lexique-item reveal reveal-delay-1">
+        <div class="lexique-term">Steppa</div>
+        <div class="lexique-def">Quelqu'un qui passe à l'action, qui n'a pas peur d'aller sur le terrain. Un steppa c'est quelqu'un qui slide réellement et pas seulement en paroles.</div>
+      </div>
+      <div class="lexique-item reveal reveal-delay-2">
+        <div class="lexique-term">Opp</div>
+        <div class="lexique-def">Opposition, ennemi. "Les opps" désigne les ennemis du groupe. "Opp block" c'est le territoire ennemi. Terme central dans le vocabulaire de conflit entre groupes.</div>
+      </div>
+
+      <div class="lexique-item reveal">
+        <div class="lexique-term">Le Bloc</div>
+        <div class="lexique-def">Le bloc de rue, le coin où le groupe tient. L'espace physique qu'on défend. "Tenir le bloc" c'est affirmer une présence et un contrôle sur une zone.</div>
+      </div>
+      <div class="lexique-item reveal reveal-delay-1">
+        <div class="lexique-term">Finesse</div>
+        <div class="lexique-def">Arnaquer quelqu'un habilement, obtenir quelque chose par la ruse ou la manipulation sans avoir recours à la violence directe. Souvent dit avec admiration.</div>
+      </div>
+      <div class="lexique-item reveal reveal-delay-2">
+        <div class="lexique-term">Le Pound / Le Park / Le Court</div>
+        <div class="lexique-def">Les trois spots internes des PSH. Le Pound c'est le Street Pound. Le Park c'est le ParkSide Hood. Le Court c'est le terrain de basket. Le vocabulaire maison.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- LEAD -->
+<section id="lead">
+  <div class="section-label">Le fondateur</div>
+  <h2 class="section-title glitch" data-text="LE LEAD">LE LEAD</h2>
+  <div class="lead-layout">
+    <div class="lead-left reveal">
+      <div class="lead-name">Jamal Kunta</div>
+      <div class="lead-pseudo">Amadeo · FlashBack RP</div>
+      <div style="display:inline-block;background:var(--gold);color:#000;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin-bottom:20px;">LEAD</div>
+      <div class="lead-stats-grid">
+        <div class="lead-stat"><div class="lead-stat-num">5K+</div><div class="lead-stat-label">Heures FiveM</div></div>
+        <div class="lead-stat"><div class="lead-stat-num">10+</div><div class="lead-stat-label">Ans de RP</div></div>
+        <div class="lead-stat"><div class="lead-stat-num">8+</div><div class="lead-stat-label">Groupes Leadés</div></div>
+        <div class="lead-stat"><div class="lead-stat-num">2</div><div class="lead-stat-label">Plateformes</div></div>
+      </div>
+    </div>
+    <div class="lead-right">
+      <div class="lead-block reveal">
+        <div class="lead-block-title">Présentation</div>
+        <div class="modal-text">
+          <p>30 ans. Je joue au RP depuis l'époque SA:MP où on tapait ses actions dans un chat et on faisait semblant que c'était immersif. Ça a marché. Je n'ai jamais vraiment décroché depuis. Ce qui m'a tenu c'est pas le jeu, c'est les histoires qu'on construit dedans quand les gens sont sérieux.</p>
+          <p>J'ai lead des groupes de toutes tailles, dans des ambiances très différentes. J'ai fait des bonnes décisions et des mauvaises. Ce que j'ai retenu c'est que la qualité d'un groupe se voit pas dans les premières semaines, elle se voit dans ce qui reste quand les galères arrivent.</p>
+          <p>Les ParkSide Hustlers, c'est un concept dans lequel je crois vraiment. Pas parce qu'il est original, mais parce qu'il a une âme qui se joue, pas juste un pitch qui se vend.</p>
+        </div>
+      </div>
+      <div class="lead-block reveal">
+        <div class="lead-block-title">SA:MP - Les débuts</div>
+        <div class="lead-xp-list">
+          <div class="lead-xp-item"><div class="lead-xp-dot"></div><div><strong>San Andreas Illégal</strong> - RP criminel structuré</div></div>
+          <div class="lead-xp-item"><div class="lead-xp-dot"></div><div><strong>Yakuza</strong> - Organisation, hiérarchie, code</div></div>
+          <div class="lead-xp-item"><div class="lead-xp-dot"></div><div><strong>Cosa Nostra</strong> - Gestion de structure mafieuse</div></div>
+        </div>
+      </div>
+      <div class="lead-block reveal">
+        <div class="lead-block-title">FiveM - Parcours complet</div>
+        <div class="lead-xp-list">
+          <div class="lead-xp-item"><div class="lead-xp-dot"></div><div><strong>Split R30</strong> - Co-Lead</div></div>
+          <div class="lead-xp-item"><div class="lead-xp-dot"></div><div><strong>Split Oblock</strong> - Lead</div></div>
+          <div class="lead-xp-item"><div class="lead-xp-dot"></div><div><strong>Hurricane TRG</strong> - Co-Lead</div></div>
+          <div class="lead-xp-item"><div class="lead-xp-dot"></div><div><strong>NoFace RuffRyders</strong> - Lead</div></div>
+          <div class="lead-xp-item"><div class="lead-xp-dot"></div><div><strong>NoFace Chernaya</strong> - Lead (Mafia russe)</div></div>
+          <div class="lead-xp-item"><div class="lead-xp-dot"></div><div><strong>Diverses expériences complémentaires</strong> sur FiveM</div></div>
+        </div>
+      </div>
+      <div class="lead-block reveal" style="border-color:rgba(200,169,110,0.2);background:rgba(200,169,110,0.03);">
+        <div class="lead-block-title" style="color:var(--gold);">Sa vision</div>
+        <div class="modal-text" style="font-style:italic;font-size:15px;line-height:1.8;">
+          <p>"Les PSH c'est pas un projet que j'ai monté pour avoir un grade et des chiffres. C'est un concept dans lequel je veux m'investir vraiment. Le basketball, le hood, la foi, la rue, la communauté. Tout ça ensemble, ça ressemble à quelque chose que j'ai pas encore vu. Et c'est exactement pour ça que ça m'intéresse."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FINAL -->
+<section id="final" style="max-width:none;padding:120px 40px;text-align:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 100%, rgba(232,80,10,0.1), transparent);"></div>
+  <div style="position:relative;z-index:2;max-width:700px;margin:0 auto;" class="reveal">
+    <div class="section-label" style="justify-content:center;">Remerciements</div>
+    <h2 class="section-title" style="font-size:clamp(48px,8vw,96px);">MERCI.<br><span style="color:var(--orange);">LE PARK<br>VOUS ATTEND.</span></h2>
+    <p style="font-size:16px;color:var(--grey-light);line-height:1.9;margin:32px 0 48px;max-width:600px;margin-left:auto;margin-right:auto;">
+      À ceux qui ont lu jusqu'ici. Merci pour le temps accordé à ce dossier. Les ParkSide Hustlers sont un projet construit pour durer et pour laisser quelque chose dans le hood. ParkSide Park a une histoire. On est là pour la continuer.
+    </p>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+      <div style="width:60px;height:1px;background:rgba(232,80,10,0.5);"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:6px;color:var(--gold);">PARKSIDE HUSTLERS</div>
+      <div style="font-size:11px;letter-spacing:3px;color:var(--grey);text-transform:uppercase;">ParkSide Hood · South Side · PSH</div>
+      <div style="font-size:16px;color:rgba(255,255,255,0.08);margin-top:8px;letter-spacing:4px;">🏀 ⛪ 📚 ✊</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>PSH · <span>ParkSide Hustlers</span> · South Side</div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <div style="width:6px;height:6px;background:var(--orange);border-radius:50%;box-shadow:0 0 8px var(--orange);"></div>
+    ParkSide Hood · FlashBack RP
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const loader = document.getElementById('loader');
+      loader.style.transition = 'opacity 0.8s ease';
+      loader.style.opacity = '0';
+      setTimeout(() => {
+        loader.style.display = 'none';
+        document.body.style.overflow = 'auto';
+        initReveal();
+        initGlitch();
+      }, 800);
+    }, 2400);
+    document.body.style.overflow = 'hidden';
+  });
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+
+  function toggleMobileMenu() {
+    const links = document.querySelector('.nav-links');
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.display = 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.top = '64px';
+      links.style.left = '0';
+      links.style.right = '0';
+      links.style.background = 'rgba(8,8,13,0.98)';
+      links.style.padding = '20px';
+      links.style.gap = '4px';
+      links.style.borderBottom = '1px solid rgba(232,80,10,0.15)';
+    }
+  }
+
+  function initReveal() {
+    const elements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    elements.forEach(el => observer.observe(el));
+  }
+
+  function initGlitch() {
+    const glitchEls = document.querySelectorAll('.glitch[data-text]');
+    function triggerRandom() {
+      const el = glitchEls[Math.floor(Math.random() * glitchEls.length)];
+      if (el) { el.classList.add('active'); setTimeout(() => el.classList.remove('active'), 180); }
+      setTimeout(triggerRandom, Math.random() * 5000 + 2000);
+    }
+    triggerRandom();
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.act-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.act-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = 'auto'; }
+  function closeModalOut(event, id) { if (event.target === event.currentTarget) closeModal(id); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.membre-modal-overlay.open').forEach(m => { m.classList.remove('open'); document.body.style.overflow = 'auto'; });
+    }
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.innerWidth <= 768) document.querySelector('.nav-links').style.display = 'none';
+      }
+    });
+  });
+
+  window.addEventListener('scroll', () => {
+    const hero = document.getElementById('hero');
+    const scrolled = window.scrollY;
+    if (scrolled < window.innerHeight) hero.style.transform = `translateY(${scrolled * 0.25}px)`;
+  });
+</script>
+</body>
+</html>
